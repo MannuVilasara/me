@@ -1,0 +1,2122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClockworkRail from '../components/ClockworkRail.astro';
+import GearWheel from '../components/GearWheel.astro';
+import PullTrigger from '../components/PullTrigger.astro';
+import ServoMotor from '../components/ServoMotor.astro';
+import LeverSwitch from '../components/LeverSwitch.astro';
+import CrankPiston from '../components/CrankPiston.astro';
+import TimingBelt from '../components/TimingBelt.astro';
+import { profile, projects } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`${profile.name} — ${profile.role}`}
+  bodyClass="overflow-x-hidden bg-[var(--bg-base)] text-[var(--ink)] antialiased"
+>
+  <!-- =========================================================
+       RISO SLANTED SHUTTER GATE & MESHED GEAR LATCH
+       ========================================================= -->
+  <div
+    id="workshop-gate"
+    class="fixed inset-0 z-50 overflow-hidden select-none"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Workshop Entrance Gate"
+  >
+    <!-- Upper Paper Cream Shutter (GSAP moves outer wrapper; inner plate holds -4deg slant) -->
+    <div id="gate-shutter-top" class="fixed inset-x-0 top-0 bottom-[49vh] z-20 pointer-events-none gpu-layer">
+      <div
+        class="absolute -left-[8vw] -right-[8vw] -top-[28vh] bottom-0 bg-[var(--bg-base)] border-b-[3px] border-[var(--ink)] flex flex-col justify-between"
+        style="transform: skewY(-4deg); transform-origin: 50% 100%;"
+      >
+        <div
+          class="mx-auto w-full max-w-6xl px-10 sm:px-14 pt-[32vh] flex items-center justify-between font-mono text-[11px] font-bold tracking-widest text-[var(--ink-muted)]"
+          style="transform: skewY(4deg);"
+        >
+          <span>00 // STANDBY</span>
+          <span class="hidden sm:inline">{profile.name.toUpperCase()}</span>
+        </div>
+        <div class="h-3 w-full bg-[var(--bg-cool)] border-t-2 border-[var(--ink)]"></div>
+      </div>
+    </div>
+
+    <!-- Lower Matte Marigold Shutter (overlaps top seam cleanly) -->
+    <div id="gate-shutter-bottom" class="fixed inset-x-0 top-[48.5vh] bottom-0 z-10 pointer-events-none gpu-layer">
+      <div
+        class="absolute -left-[8vw] -right-[8vw] top-0 -bottom-[28vh] bg-[var(--bg-warm)] flex flex-col justify-between overflow-hidden"
+        style="transform: skewY(-4deg); transform-origin: 50% 0%;"
+      >
+        <div class="pt-16 sm:pt-20 text-center" style="transform: skewY(4deg);">
+          <p class="font-mono text-[11px] font-bold tracking-wide text-[var(--ink)]/70">
+            Click latch to unlock gears &amp; sound
+          </p>
+        </div>
+
+        <div class="relative h-32 pointer-events-none" style="transform: skewY(4deg);">
+          <div
+            id="gate-bg-gear"
+            class="hidden sm:block absolute bottom-32 right-[14vw] opacity-35"
+          >
+            <GearWheel teeth={20} size={150} variant="card" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Rotary Gear Latch + Retractable Locking Pins -->
+    <div
+      id="gate-latch-wrap"
+      class="fixed inset-0 z-30 flex items-center justify-center px-4 pointer-events-none"
+    >
+      <div class="relative flex flex-col items-center">
+        <!-- Upper Locking Bolt Pin -->
+        <div
+          id="gate-pin-top"
+          class="w-3 h-5 rounded-t-sm border-2 border-b-0 border-[var(--ink)] bg-[var(--ink)] gpu-layer"
+          aria-hidden="true"
+        ></div>
+
+        <button
+          id="gate-latch-btn"
+          type="button"
+          aria-label="Turn gear latch to unlock page and enable workshop sound"
+          class="pointer-events-auto group relative inline-flex items-center gap-3.5 sm:gap-5 rounded-full border-[2.5px] border-[var(--ink)] bg-[var(--bg-card)] pl-3.5 pr-6 sm:pr-7 py-2.5 shadow-[5px_5px_0_var(--ink)] hover:shadow-[7px_7px_0_var(--ink)] hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_var(--ink)] transition-[box-shadow,transform] duration-150 cursor-pointer focus:outline-none gpu-layer"
+        >
+          <!-- Meshed Drive + Idler Gears -->
+          <span class="relative flex items-center -space-x-2 shrink-0" aria-hidden="true">
+            <svg
+              id="gate-gear-main"
+              width="50"
+              height="50"
+              viewBox="-28 -28 56 56"
+              class="gpu-layer"
+            >
+              <g fill="#F3C969" stroke="#1B1C20" stroke-width="2" stroke-linejoin="round">
+                <path d="M-4,-24 L4,-24 L6,-19 A20,20 0 0,1 13,-15 L18,-18 L22,-12 L18,-7 A20,20 0 0,1 20,0 L25,2 L25,8 L19,9 A20,20 0 0,1 15,15 L18,20 L12,24 L7,19 A20,20 0 0,1 0,20 L-2,25 L-8,25 L-9,19 A20,20 0 0,1 -15,15 L-20,18 L-24,12 L-19,7 A20,20 0 0,1 -20,0 L-25,-2 L-25,-8 L-19,-9 A20,20 0 0,1 -15,-15 L-18,-20 L-12,-24 L-7,-19 A20,20 0 0,1 0,-20 Z" />
+              </g>
+              <circle cx="0" cy="0" r="10" fill="#FCFBF8" stroke="#1B1C20" stroke-width="2" />
+              <circle cx="0" cy="0" r="4" fill="#E04E39" stroke="#1B1C20" stroke-width="1.5" />
+            </svg>
+            <svg
+              id="gate-gear-sub"
+              width="28"
+              height="28"
+              viewBox="-18 -18 36 36"
+              class="translate-y-3 gpu-layer"
+            >
+              <g fill="#CEE57B" stroke="#1B1C20" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M-3,-16 L3,-16 L4,-12 A13,13 0 0,1 10,-9 L14,-11 L16,-6 L12,-3 A13,13 0 0,1 12,3 L16,6 L14,11 L10,9 A13,13 0 0,1 4,12 L3,16 L-3,16 L-4,12 A13,13 0 0,1 -10,9 L-14,11 L-16,6 L-12,3 A13,13 0 0,1 -12,-3 L-16,-6 L-14,-11 L-10,-9 A13,13 0 0,1 -4,-12 Z" />
+              </g>
+              <circle cx="0" cy="0" r="4" fill="#1B1C20" />
+            </svg>
+          </span>
+
+          <span class="text-left">
+            <span class="block font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--ink-muted)]">
+              Portfolio Gate
+            </span>
+            <span class="flex items-center gap-2 font-display text-lg sm:text-xl font-extrabold text-[var(--ink)] leading-tight">
+              <span>Turn Gear to Enter</span>
+              <span
+                id="gate-led-dot"
+                class="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent-dot)] border border-[var(--ink)]"
+              ></span>
+            </span>
+          </span>
+        </button>
+
+        <!-- Lower Locking Bolt Pin -->
+        <div
+          id="gate-pin-bottom"
+          class="w-3 h-5 rounded-b-sm border-2 border-t-0 border-[var(--ink)] bg-[var(--ink)] gpu-layer"
+          aria-hidden="true"
+        ></div>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    if (
+      new URLSearchParams(window.location.search).get('from') === 'abyss' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      var g = document.getElementById('workshop-gate');
+      if (g) g.style.display = 'none';
+    }
+  </script>
+
+  <!-- Top Meshed Gear Rail + Right-Edge Counterweight Shaft -->
+  <ClockworkRail />
+
+  <!-- =========================================================
+       MAIN BUILDER ARCHITECTURE
+       ========================================================= -->
+  <div id="story-shell" class="relative gpu-layer pt-14">
+    <main id="story-main" class="relative bg-[var(--bg-base)]">
+      <!-- Square Rack-and-Pinion Bus with Corner Gears & Flip Signs -->
+      <svg
+        id="story-track-svg"
+        class="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
+        aria-hidden="true"
+      >
+        <path
+          id="story-track-halo"
+          d=""
+          fill="none"
+          stroke="#FCFBF8"
+          stroke-opacity="0.84"
+          stroke-width="11"
+          stroke-linejoin="round"
+          stroke-linecap="square"
+        />
+        <path
+          id="story-track-bg"
+          d=""
+          fill="none"
+          stroke="#1B1C20"
+          stroke-opacity="0.32"
+          stroke-width="3.5"
+          stroke-dasharray="4 5"
+          stroke-linejoin="round"
+        />
+        <path
+          id="story-track-fill"
+          d=""
+          fill="none"
+          stroke="#1B1C20"
+          stroke-width="3"
+          stroke-linejoin="round"
+        />
+        <g id="rack-corner-pulleys" class="pointer-events-auto"></g>
+        <g id="story-ball" class="pointer-events-auto cursor-pointer">
+          <g id="story-ball-visual">
+            <rect x="-15" y="-15" width="30" height="30" rx="7" fill="#FCFBF8" stroke="#1B1C20" stroke-width="2" />
+            <g id="carriage-pinion">
+              <circle cx="0" cy="0" r="10" fill="#F3C969" stroke="#1B1C20" stroke-width="2" stroke-dasharray="3.5 2.5" />
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#1B1C20" stroke-width="1.8" />
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#1B1C20" stroke-width="1.8" />
+              <circle cx="0" cy="0" r="3.5" fill="#E04E39" stroke="#1B1C20" stroke-width="1.5" />
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Top Overlay SVG (z-30: Flip Signs & Ripples never get buried under z-20 cards) -->
+      <svg
+        id="story-signs-svg"
+        class="pointer-events-none absolute inset-0 w-full h-full z-30 overflow-visible"
+        aria-hidden="true"
+      >
+        <g id="rack-signs-layer"></g>
+        <g id="rack-sparks"></g>
+      </svg>
+
+      <!-- =========================================================
+           CHAPTER 01: PROLOGUE / HERO (Paper Cream #F7F5F0)
+           ========================================================= -->
+      <section
+        id="ch-01"
+        data-chapter="01"
+        class="story-chapter relative min-h-[88vh] px-4 sm:px-8 lg:pr-24 pt-16 pb-28 flex flex-col justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0 z-0 bg-[var(--bg-base)] pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Subtle Background Clockwork Accent -->
+        <div class="hidden md:flex items-center -space-x-5 absolute top-14 right-24 z-0 opacity-35 pointer-events-none">
+          <GearWheel id="ch1-bg-gear-a" teeth={18} size={112} variant="warm" />
+          <GearWheel id="ch1-bg-gear-b" teeth={12} size={76} variant="cool" className="translate-y-12" />
+        </div>
+
+        <div class="mx-auto max-w-5xl w-full pl-11 sm:pl-14 md:pl-16 relative z-20">
+          <button
+            type="button"
+            data-chapter-anchor="01"
+            data-rail-jump="#ch-01"
+            aria-label="Chapter 01 Pulley Node"
+            class="chapter-node absolute left-2.5 md:left-4 top-1.5 -translate-x-1/2 w-5 h-5 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-card)] z-20 cursor-pointer transition-transform hover:scale-125"
+          ></button>
+
+          <div class="space-y-6 chapter-content">
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
+              <span class="font-bold text-[var(--ink)]">
+                01 // INTRO <span class="text-[var(--accent-dot)]">●</span>
+              </span>
+              <span class="md:hidden rounded-full border border-[var(--ink)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[10px] text-[var(--ink)]">
+                Best on PC
+              </span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.04]">
+              {profile.name}<span class="text-[var(--accent-dot)]">.</span>
+            </h1>
+
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg-card)] px-5 py-2 font-mono text-xs sm:text-sm">
+              <span>WEB APPS</span>
+              <span class="text-[var(--accent-dot)]">•</span>
+              <span>SOFTWARE ENGINEERING</span>
+              <span class="text-[var(--accent-dot)]">•</span>
+              <span>SYSTEM TOOLS</span>
+            </div>
+
+            <p class="font-mono text-lg sm:text-2xl leading-snug max-w-3xl">
+              {
+                profile.stackDots.map((item) => (
+                  <>
+                    <span>{item}</span>
+                    <span class="text-[var(--accent-dot)] font-bold">.</span>
+                  </>
+                ))
+              }
+            </p>
+
+            <p class="text-sm sm:text-base text-[var(--ink-muted)] max-w-xl leading-relaxed">
+              {profile.location} • {profile.timezone}. I love crafting fast, reliable software — from clean interfaces people use every day to the behind-the-scenes tools that power them.
+            </p>
+
+            <!-- Tactile Section Jump Strings -->
+            <div class="flex flex-wrap items-start gap-6 pt-2">
+              <PullTrigger label="Jump to About & Skills ↓" targetSelector="#ch-02" accent="warm" cordLength={22} />
+              <PullTrigger label="Jump to Projects ↓" targetSelector="#ch-03" accent="card" cordLength={30} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPTER 02: BENTO HUB & PULL-DOWN SPEC SHEET (Marigold #F3C969)
+           ========================================================= -->
+      <section
+        id="ch-02"
+        data-chapter="02"
+        class="story-chapter relative chapter-overlap min-h-[90vh] px-4 sm:px-8 lg:pr-24 pb-36 md:pb-44 flex flex-col justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0 z-0 slant-top-right bg-[var(--bg-warm)] pointer-events-none" aria-hidden="true"></div>
+
+        <div class="hidden md:flex items-center -space-x-4 absolute bottom-20 left-8 z-0 opacity-40 pointer-events-none">
+          <GearWheel id="ch2-bg-gear-a" teeth={14} size={96} variant="card" />
+          <GearWheel id="ch2-bg-gear-b" teeth={10} size={66} variant="ink" className="-translate-y-8" />
+        </div>
+
+        <div class="mx-auto max-w-5xl w-full pl-11 sm:pl-14 md:pl-0 md:pr-16 relative z-20">
+          <button
+            type="button"
+            data-chapter-anchor="02"
+            data-rail-jump="#ch-02"
+            aria-label="Chapter 02 Pulley Node"
+            class="chapter-node absolute left-7 md:left-auto md:right-4 top-2 -translate-x-1/2 md:translate-x-1/2 w-5 h-5 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-warm)] z-20 cursor-pointer transition-transform hover:scale-125"
+          ></button>
+
+          <div class="space-y-8 chapter-content">
+            <div class="md:text-right">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider">
+                02 // ABOUT & SKILLS
+              </span>
+              <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-1">
+                How I Work & Skills
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <CrankPiston id="hub-piston" label="PAGE ACTIVITY" />
+              <ServoMotor id="hub-servo" label="DRIVE MOTOR" sublabel="Powers the gears & piston" />
+
+              <div class="bubble-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-[var(--ink)] text-[var(--bg-card)] px-3 py-0.5 font-mono text-[10px] font-bold">
+                    ABOUT ME
+                  </span>
+                  <span class="font-mono text-[11px] font-bold text-[var(--ink-muted)]">
+                    {profile.location}
+                  </span>
+                </div>
+                <p class="font-display text-lg font-bold leading-snug">
+                  I build software that feels honest, quick, and predictable from interface to server.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span class="font-mono text-[11px] text-[var(--ink-muted)]">
+                    Terminal card
+                  </span>
+                  <button
+                    id="copy-npx-btn"
+                    type="button"
+                    class="rounded-full border border-[var(--ink)] bg-[var(--bg-base)] px-3 py-1 font-mono text-[11px] font-bold hover:bg-[var(--bg-warm)] transition-colors cursor-pointer"
+                    title="Click to copy terminal card command"
+                  >
+                    npx hello-mannu ⎘
+                  </button>
+                </div>
+              </div>
+
+              <div class="bubble-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-bold uppercase text-[var(--accent-dot)]">
+                    BEYOND CODE
+                  </span>
+                  <a
+                    id="latest-commit-link"
+                    href={profile.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono text-[10px] font-bold text-[var(--ink-muted)] truncate max-w-[210px] underline decoration-[var(--ink)]/30 hover:text-[var(--ink)]"
+                  >
+                    GitHub Activity ↗
+                  </a>
+                </div>
+                <p class="font-display text-base font-bold leading-snug">
+                  Tinkering with Arch Linux desktops, reading fantasy serials, and exploring distributed systems.
+                </p>
+                <p class="font-mono text-[11px] text-[var(--ink-muted)]">
+                  {profile.education}
+                </p>
+              </div>
+
+              <div class="bubble-card rounded-3xl p-5 lg:col-span-2 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="font-mono text-xs font-bold uppercase">
+                    Tools & Languages I Use
+                  </span>
+                  <LeverSwitch
+                    group="stack-focus"
+                    title="FILTER"
+                    initial="all"
+                    options={[
+                      { value: 'all', label: 'All' },
+                      { value: 'frontend', label: 'Web UI' },
+                      { value: 'backend', label: 'Servers' },
+                      { value: 'infra', label: 'Cloud & DB' },
+                    ]}
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {
+                    profile.skillGroups.map((group) => {
+                      const key = group.label.toLowerCase().includes('front')
+                        ? 'frontend'
+                        : group.label.toLowerCase().includes('back')
+                          ? 'backend'
+                          : 'infra';
+                      return (
+                        <div
+                          data-stack-col={key}
+                          class="rounded-2xl border border-[var(--ink)]/20 bg-[var(--bg-base)]/65 p-3.5 space-y-2 transition-all duration-200"
+                        >
+                          <p class="font-mono text-xs font-bold">{group.label}</p>
+                          <div class="flex flex-wrap gap-1.5">
+                            {group.items.map((skill) => (
+                              <span class="rounded-full bg-[var(--bg-card)] border border-[var(--ink)]/40 px-2.5 py-0.5 font-mono text-[11px]">
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Mechanical Pull-Drawer for Open Source & Recognition -->
+            <div class="flex flex-col items-start md:items-end gap-3">
+              <PullTrigger
+                id="oss-drawer-pull"
+                label="Pull Awards & Community Work ↕"
+                toggleTargetId="oss-drawer-panel"
+                accent="card"
+                cordLength={20}
+              />
+
+              <div
+                id="oss-drawer-panel"
+                class="w-full overflow-hidden"
+                style="height: 0; opacity: 0;"
+              >
+                <div class="pt-2 pb-1.5">
+                  <div class="bubble-card rounded-3xl p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                      <p class="font-mono text-[10px] font-bold uppercase text-[var(--accent-dot)] mb-2">
+                        Open Source Contributions
+                      </p>
+                      <ul class="space-y-1.5 font-mono text-xs text-[var(--ink)]">
+                        {profile.oss.map((entry) => <li>• {entry}</li>)}
+                      </ul>
+                    </div>
+                    <div>
+                      <p class="font-mono text-[10px] font-bold uppercase text-[var(--ink-muted)] mb-2">
+                        Honors &amp; Certifications
+                      </p>
+                      <p class="font-mono text-xs text-[var(--ink)] mb-1">• {profile.certification}</p>
+                      <p class="font-mono text-xs text-[var(--ink)]">• {profile.achievement}</p>
+                    </div>
+
+                    <!-- GitHub Contribution Graph -->
+                    <div class="md:col-span-2 pt-4 border-t border-[var(--ink)]/15 space-y-2.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 font-mono text-[11px]">
+                          <span class="font-bold uppercase text-[var(--ink)]">GitHub Contributions</span>
+                          <span id="gh-contrib-total" class="text-[var(--ink-muted)]">Loading...</span>
+                        </div>
+                        <div class="flex items-center gap-1 font-mono text-[10px] text-[var(--ink-muted)]" aria-hidden="true">
+                          <span>Less</span>
+                          <span class="w-2.5 h-2.5 rounded-[2px] border border-[var(--ink)]/15 bg-[var(--ink)]/10"></span>
+                          <span class="w-2.5 h-2.5 rounded-[2px] border border-[var(--ink)]/15 bg-[#F3C969]/55"></span>
+                          <span class="w-2.5 h-2.5 rounded-[2px] border border-[var(--ink)]/15 bg-[#F3C969]"></span>
+                          <span class="w-2.5 h-2.5 rounded-[2px] border border-[var(--ink)]/15 bg-[#CEE57B]"></span>
+                          <span class="w-2.5 h-2.5 rounded-[2px] border border-[var(--ink)]/15 bg-[#E04E39]"></span>
+                          <span>More</span>
+                        </div>
+                      </div>
+                      <div class="w-full overflow-x-auto pb-1">
+                        <div
+                          id="gh-contrib-grid"
+                          class="grid grid-flow-col grid-rows-7 auto-cols-[minmax(11px,1fr)] gap-1 w-full"
+                          aria-label="GitHub 52-week contribution heatmap"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPTER 03: SELECTED WORK (Matcha #CEE57B)
+           ========================================================= -->
+      <section
+        id="ch-03"
+        data-chapter="03"
+        class="story-chapter relative chapter-overlap px-4 sm:px-8 lg:pr-24 pt-20 pb-32 md:pb-36 flex flex-col justify-center overflow-hidden"
+      >
+        <div class="absolute inset-0 z-0 slant-top-left bg-[var(--bg-cool)] pointer-events-none" aria-hidden="true"></div>
+
+        <div class="hidden md:block absolute top-16 right-28 z-0 opacity-35 pointer-events-none">
+          <GearWheel id="ch3-bg-gear" teeth={16} size={104} variant="ink" />
+        </div>
+
+        <div class="mx-auto max-w-5xl w-full pl-11 sm:pl-14 md:pl-16 relative z-20">
+          <button
+            type="button"
+            data-chapter-anchor="03"
+            data-rail-jump="#ch-03"
+            aria-label="Chapter 03 Pulley Node"
+            class="chapter-node absolute left-2.5 md:left-4 top-2 -translate-x-1/2 w-5 h-5 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-cool)] z-20 cursor-pointer transition-transform hover:scale-125"
+          ></button>
+
+          <div class="space-y-8 chapter-content">
+            <TimingBelt id="work-belt" label="FEATURED PROJECTS" className="px-0 sm:px-0" />
+
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider">
+                  03 // THINGS I BUILT
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold mt-1">Selected Work</h2>
+              </div>
+
+              <LeverSwitch
+                group="project-filter"
+                title="SHOW"
+                initial="all"
+                options={[
+                  { value: 'all', label: 'Everything' },
+                  { value: 'platform', label: 'Systems' },
+                  { value: 'apps', label: 'Apps & Tools' },
+                ]}
+              />
+            </div>
+
+            <div id="project-grid-wrap">
+              <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {
+                projects.map((p) => (
+                  <article
+                    data-project-card
+                    data-project-kind={p.category === 'Platform & Infra' ? 'platform' : 'apps'}
+                    class="bubble-card rounded-3xl p-6 flex flex-col justify-between transition-opacity duration-200"
+                  >
+                    <div>
+                      <div class="flex items-center justify-between font-mono text-[11px] text-[var(--ink-muted)] mb-2">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-base)] border border-[var(--ink)] px-2.5 py-0.5 font-bold text-[var(--ink)]">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-dot)]"></span>
+                          {p.id} // {p.category}
+                        </span>
+                        <span>{p.date}</span>
+                      </div>
+                      <h3 class="font-display text-2xl font-extrabold">{p.title}</h3>
+                      <p class="font-mono text-xs font-bold text-[var(--accent-dot)] mb-3">
+                        {p.subtitle}
+                      </p>
+                      <p class="text-sm text-[var(--ink-muted)] leading-relaxed mb-4">
+                        {p.description}
+                      </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--ink)]/15">
+                      <div class="flex flex-wrap gap-1.5">
+                        {p.tags.map((tag) => (
+                          <span class="rounded-full bg-[var(--bg-base)] border border-[var(--ink)]/35 px-2.5 py-0.5 font-mono text-[10px] font-semibold">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-xs font-bold text-[var(--ink)] hover:text-[var(--accent-dot)] transition-colors"
+                      >
+                        Inspect ↗
+                      </a>
+                    </div>
+                  </article>
+                ))
+              }
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <PullTrigger label="Jump to Contact ↓" targetSelector="#ch-04" accent="warm" cordLength={22} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           CHAPTER 04: CONTACT (#1B1C20)
+           ========================================================= -->
+      <footer
+        id="ch-04"
+        data-chapter="04"
+        class="story-chapter relative chapter-overlap px-4 sm:px-8 lg:pr-24 pt-24 pb-20 text-[var(--bg-card)] overflow-hidden"
+      >
+        <div class="absolute inset-0 z-0 slant-top-right bg-[var(--ink)] pointer-events-none" aria-hidden="true"></div>
+
+        <div class="mx-auto max-w-5xl w-full pl-11 sm:pl-14 md:pl-0 md:pr-16 relative z-20">
+          <button
+            type="button"
+            data-chapter-anchor="04"
+            data-rail-jump="#ch-04"
+            aria-label="Chapter 04 Node"
+            class="chapter-node absolute left-7 md:left-auto md:right-4 top-2 -translate-x-1/2 md:translate-x-1/2 w-5 h-5 rounded-full border-2 border-[var(--bg-card)] bg-[var(--ink)] z-20 cursor-pointer transition-transform hover:scale-125"
+          ></button>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 chapter-content">
+            <div class="space-y-3">
+              <span class="font-mono text-xs font-bold text-[var(--accent-dot)] uppercase">
+                04 // GET IN TOUCH
+              </span>
+              <h2 class="font-display text-3xl sm:text-5xl font-extrabold">
+                {profile.name}<span class="text-[var(--accent-dot)]">.</span>
+              </h2>
+              <p class="font-mono text-xs opacity-75">
+                <a href={`mailto:${profile.email}`} class="hover:text-[var(--bg-warm)] transition-colors">
+                  {profile.email}
+                </a>{' '}
+                • {profile.location}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full bg-[var(--bg-warm)] text-[var(--ink)] px-5 py-2.5 font-display text-sm font-bold shadow-[0_4px_0_0_var(--accent-dot)] hover:-translate-y-0.5 transition-transform"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full border border-[var(--bg-card)]/40 px-5 py-2.5 font-mono text-xs font-bold hover:border-[var(--bg-warm)]"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="mt-10 pt-4 border-t border-[var(--bg-card)]/15 font-mono text-[11px] opacity-65">
+            Code licensed under AGPL-3.0 • Built by {profile.name}
+          </p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import {
+      isAudioLive,
+      isMuted,
+      playBumperPing,
+      playChapterPlink,
+      playGearRatchet,
+      playLatchRelease,
+      playLeverClunk,
+      playRopeTug,
+      playServoWhir,
+      playTick,
+      toggleOrWakeAudio,
+      unlockAudio,
+    } from '../lib/sfx';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    let activeHomeCleanup: (() => void) | null = null;
+
+    document.addEventListener('astro:before-swap', () => {
+      activeHomeCleanup?.();
+      activeHomeCleanup = null;
+    });
+
+    const bootPortfolioHome = () => {
+      const mainEl = document.getElementById('story-main');
+      if (!mainEl || mainEl.dataset.booted === '1') return;
+      mainEl.dataset.booted = '1';
+
+      // Elements
+      const workshopGate = document.getElementById('workshop-gate');
+    const gateShutterTop = document.getElementById('gate-shutter-top');
+    const gateShutterBottom = document.getElementById('gate-shutter-bottom');
+    const gateLatchWrap = document.getElementById('gate-latch-wrap');
+    const gateLatchBtn = document.getElementById('gate-latch-btn') as HTMLButtonElement | null;
+    const gateGearMain = document.getElementById('gate-gear-main');
+    const gateGearSub = document.getElementById('gate-gear-sub');
+    const gatePinTop = document.getElementById('gate-pin-top');
+    const gatePinBottom = document.getElementById('gate-pin-bottom');
+    const gateLedDot = document.getElementById('gate-led-dot');
+    const gateBgGear = document.getElementById('gate-bg-gear');
+
+    const railGearA = document.getElementById('rail-gear-a');
+    const railGearB = document.getElementById('rail-gear-b');
+    const railGearC = document.getElementById('rail-gear-c');
+    const ch1GearA = document.getElementById('ch1-bg-gear-a');
+    const ch1GearB = document.getElementById('ch1-bg-gear-b');
+    const ch2GearA = document.getElementById('ch2-bg-gear-a');
+    const ch2GearB = document.getElementById('ch2-bg-gear-b');
+    const ch3Gear = document.getElementById('ch3-bg-gear');
+
+    const shaft = document.getElementById('counterweight-shaft');
+    const cwWeight = document.getElementById('cw-weight');
+    const cwCableLine = document.getElementById('cw-cable-line');
+    const cwPulley = document.getElementById('shaft-top-pulley');
+    const cwBadge = document.getElementById('cw-chapter-badge');
+    const tensionPct = document.getElementById('tension-pct');
+
+    const sfxBtn = document.getElementById('sfx-toggle-btn');
+    const sfxLabel = document.getElementById('sfx-label');
+    const sfxBulbGlass = document.getElementById('sfx-bulb-glass');
+    const sfxBulbFilament = document.getElementById('sfx-bulb-filament');
+    const sfxBulbRays = document.getElementById('sfx-bulb-rays');
+    const railNavs = Array.from(document.querySelectorAll('.rail-nav')) as HTMLElement[];
+
+    const haloPath = document.getElementById('story-track-halo') as SVGPathElement | null;
+    const bgPath = document.getElementById('story-track-bg') as SVGPathElement | null;
+    const fillPath = document.getElementById('story-track-fill') as SVGPathElement | null;
+    const ball = document.getElementById('story-ball') as SVGGElement | null;
+    const nodes = Array.from(document.querySelectorAll('.chapter-node')) as HTMLElement[];
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const params = new URLSearchParams(window.location.search);
+    const fromAbyss = params.get('from') === 'abyss';
+
+    let trackCtx: gsap.Context | null = null;
+    let lastActiveChapter = '';
+    let lastScrollDeg = 0;
+
+    // 1. Light-Bulb Sound Switch in top clockwork bar
+    const syncSfxBtn = () => {
+      if (!sfxBtn) return;
+      const live = isAudioLive();
+      const muted = isMuted();
+
+      if (sfxLabel) sfxLabel.textContent = live ? 'Sound On' : muted ? 'Sound Off' : 'Light Off';
+      sfxBtn.title = live ? 'Sound on (click to turn off)' : 'Click bulb to turn sound on';
+
+      sfxBtn.classList.toggle('bg-[var(--bg-card)]', live);
+      sfxBtn.classList.toggle('text-[var(--ink)]', live);
+      sfxBtn.classList.toggle('bg-[var(--ink)]', !live);
+      sfxBtn.classList.toggle('text-[var(--bg-card)]', !live);
+
+      if (sfxBulbGlass) {
+        sfxBulbGlass.setAttribute('fill', live ? '#F3C969' : '#2B2D35');
+        sfxBulbGlass.setAttribute('stroke', live ? '#1B1C20' : '#FCFBF8');
+      }
+      if (sfxBulbFilament) {
+        sfxBulbFilament.setAttribute('stroke', live ? '#E04E39' : '#686C7A');
+      }
+      if (sfxBulbRays) {
+        sfxBulbRays.style.opacity = live ? '1' : '0';
+      }
+    };
+    syncSfxBtn();
+
+    window.addEventListener('sfx:state', syncSfxBtn);
+
+    sfxBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleOrWakeAudio();
+      syncSfxBtn();
+    });
+
+    // 2. Wire all PullTrigger components (cord tug + sheave spin + jump/drawer toggle)
+    document.querySelectorAll<HTMLButtonElement>('[data-pull-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        unlockAudio();
+        playRopeTug();
+
+        const sheave = btn.querySelector('.pull-sheave');
+        const thread = btn.querySelector('.pull-thread');
+        const ring = btn.querySelector('.pull-ring');
+
+        if (!reduced) {
+          if (sheave) gsap.to(sheave, { rotation: '+=240', duration: 0.45, ease: 'power2.out' });
+          if (thread) {
+            gsap
+              .timeline()
+              .to(thread, { scaleY: 1.45, duration: 0.12, ease: 'power2.in' })
+              .to(thread, { scaleY: 1, duration: 0.3, ease: 'elastic.out(1.2, 0.5)' });
+          }
+          if (ring) {
+            gsap
+              .timeline()
+              .to(ring, { y: 10, duration: 0.12, ease: 'power2.in' })
+              .to(ring, { y: 0, duration: 0.3, ease: 'elastic.out(1.2, 0.5)' });
+          }
+        }
+
+        const jumpSel = btn.getAttribute('data-pull-jump');
+        if (jumpSel) {
+          document.querySelector(jumpSel)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const toggleId = btn.getAttribute('data-pull-toggle');
+        if (toggleId) {
+          const panel = document.getElementById(toggleId);
+          if (panel) {
+            const inner = panel.firstElementChild as HTMLElement | null;
+            const isOpen = panel.dataset.open === '1';
+            panel.dataset.open = isOpen ? '0' : '1';
+            gsap.killTweensOf(panel);
+            if (inner) gsap.killTweensOf(inner);
+
+            if (reduced) {
+              panel.style.height = isOpen ? '0px' : 'auto';
+              panel.style.opacity = isOpen ? '0' : '1';
+              buildStoryTrack();
+              ScrollTrigger.refresh();
+              return;
+            }
+
+            if (isOpen) {
+              const startH = panel.offsetHeight;
+              if (inner) gsap.to(inner, { y: -8, duration: 0.28, ease: 'power2.in' });
+              gsap.fromTo(
+                panel,
+                { height: startH },
+                {
+                  height: 0,
+                  opacity: 0,
+                  duration: 0.34,
+                  ease: 'power2.inOut',
+                  onComplete: () => {
+                    buildStoryTrack();
+                    ScrollTrigger.refresh();
+                  },
+                },
+              );
+            } else {
+              const startH = panel.offsetHeight;
+              panel.style.height = 'auto';
+              const targetH = panel.scrollHeight;
+              panel.style.height = `${startH}px`;
+              if (inner) gsap.fromTo(inner, { y: -10 }, { y: 0, duration: 0.4, ease: 'power3.out' });
+              gsap.to(panel, {
+                height: targetH,
+                opacity: 1,
+                duration: 0.42,
+                ease: 'power3.out',
+                onComplete: () => {
+                  panel.style.height = 'auto';
+                  buildStoryTrack();
+                  ScrollTrigger.refresh();
+                },
+              });
+            }
+          }
+        }
+      });
+    });
+
+    // Rail nav jump links
+    document.querySelectorAll('[data-rail-jump]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        const sel = btn.getAttribute('data-rail-jump');
+        if (!sel) return;
+        e.preventDefault();
+        unlockAudio();
+        playTick();
+        document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 2b. Mechanical Knife-Lever Switches (Stack Inspector & Project Filter)
+    document.querySelectorAll<HTMLElement>('[data-lever-bank]').forEach((bank) => {
+      const group = bank.dataset.leverBank;
+      const arm = bank.querySelector<HTMLElement>('[data-lever-arm]');
+      const opts = Array.from(bank.querySelectorAll<HTMLButtonElement>('[data-lever-btn]'));
+
+      opts.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          unlockAudio();
+          playLeverClunk();
+
+          const val = btn.dataset.leverVal || 'all';
+          const idx = Number(btn.dataset.leverIdx || 0);
+          const count = Math.max(2, Number(btn.dataset.leverCount || 2));
+          const angle = -32 + (idx / (count - 1)) * 64;
+
+          if (arm) arm.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+          opts.forEach((o) => o.classList.toggle('is-engaged', o === btn));
+
+          if (group === 'stack-focus') {
+            document.querySelectorAll<HTMLElement>('[data-stack-col]').forEach((col) => {
+              const match = val === 'all' || col.dataset.stackCol === val;
+              col.style.opacity = match ? '1' : '0.38';
+              col.style.transform = match && val !== 'all' ? 'scale(1.02)' : 'scale(1)';
+            });
+          } else if (group === 'project-filter') {
+            const projectWrap = document.getElementById('project-grid-wrap');
+            const projectGrid = document.getElementById('project-grid');
+            const oldH = projectWrap?.offsetHeight || 0;
+
+            if (projectWrap) gsap.killTweensOf(projectWrap);
+
+            document.querySelectorAll<HTMLElement>('[data-project-card]').forEach((card) => {
+              const show = val === 'all' || card.dataset.projectKind === val;
+              const wasHidden = card.style.display === 'none';
+              card.style.display = show ? 'flex' : 'none';
+              if (show && wasHidden && !reduced) {
+                gsap.fromTo(
+                  card,
+                  { opacity: 0, y: 10, scale: 0.98 },
+                  { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' },
+                );
+              }
+            });
+
+            const newH = projectGrid?.offsetHeight || 0;
+            if (projectWrap && !reduced && oldH > 0 && newH > 0 && Math.abs(oldH - newH) > 4) {
+              gsap.fromTo(
+                projectWrap,
+                { height: oldH, overflow: 'hidden' },
+                {
+                  height: newH,
+                  duration: 0.28,
+                  ease: 'power2.out',
+                  onComplete: () => {
+                    gsap.set(projectWrap, { clearProps: 'height,overflow' });
+                    buildStoryTrack();
+                    ScrollTrigger.refresh();
+                  },
+                },
+              );
+            } else {
+              if (projectWrap) gsap.set(projectWrap, { clearProps: 'height,overflow' });
+              buildStoryTrack();
+              ScrollTrigger.refresh();
+            }
+          }
+        });
+      });
+    });
+
+    // 2c. Drive Motor Toggle + Live Corner Radio EQ Bars
+    let servoActive = false;
+    let liveMusicPlaying = false;
+    let servoSpeed = 0; // rad/s
+    let crankAngle = 0; // radians
+    let crankKickVel = 0; // smooth surge velocity from corner bumper hits
+    let lastCornerHitMs = 0;
+
+    const servoRoot = document.querySelector<HTMLElement>('[data-servo-root]');
+    const servoToggle = servoRoot?.querySelector<HTMLButtonElement>('[data-servo-toggle]');
+    const servoRotor = servoRoot?.querySelector<HTMLElement>('[data-servo-rotor]');
+    const servoLed = servoRoot?.querySelector<HTMLElement>('[data-servo-led]');
+    const servoRpm = servoRoot?.querySelector<HTMLElement>('[data-servo-rpm]');
+    const radioBars = Array.from(document.querySelectorAll<HTMLElement>('.radio-bar'));
+
+    const copyNpxBtn = document.getElementById('copy-npx-btn');
+    copyNpxBtn?.addEventListener('click', async () => {
+      unlockAudio();
+      playTick();
+      try {
+        await navigator.clipboard.writeText('npx hello-mannu');
+        copyNpxBtn.textContent = 'Copied! ✓';
+        window.setTimeout(() => {
+          copyNpxBtn.textContent = 'npx hello-mannu ⎘';
+        }, 1600);
+      } catch {
+        copyNpxBtn.textContent = 'npx hello-mannu';
+      }
+    });
+
+    servoToggle?.addEventListener('click', () => {
+      unlockAudio();
+      servoActive = !servoActive;
+      playServoWhir(servoActive);
+
+      servoToggle.setAttribute('aria-pressed', String(servoActive));
+      servoToggle.textContent = servoActive ? 'ON' : 'START';
+      servoToggle.classList.toggle('bg-[var(--accent-dot)]', servoActive);
+      servoToggle.classList.toggle('text-[var(--bg-card)]', servoActive);
+      servoToggle.classList.toggle('bg-[var(--bg-base)]', !servoActive);
+      servoToggle.classList.toggle('text-[var(--ink)]', !servoActive);
+
+      if (servoLed) {
+        servoLed.classList.toggle('bg-[var(--accent-dot)]', servoActive);
+        servoLed.classList.toggle('bg-[var(--ink-muted)]', !servoActive);
+      }
+    });
+
+    // 2d. Interactive Right-Side Pulley Lift Speech Bubble (Discord Profile + Now Playing)
+    const liftBubble = document.getElementById('lift-speech-bubble');
+    const liftBubbleTail = document.getElementById('lift-bubble-tail');
+    const liftBubbleClose = document.getElementById('lift-bubble-close');
+    const cwLiveDot = document.getElementById('cw-live-dot');
+    let liftBubbleOpen = false;
+
+    const setLiftBubbleOpen = (next: boolean) => {
+      liftBubbleOpen = next;
+      if (cwWeight) {
+        cwWeight.setAttribute('aria-expanded', String(next));
+        cwSwingVel += next ? -12 : 12;
+      }
+      if (!liftBubble) return;
+      liftBubble.style.pointerEvents = next ? 'auto' : 'none';
+      if (reduced) {
+        liftBubble.style.opacity = next ? '1' : '0';
+        return;
+      }
+      gsap.to(liftBubble, {
+        opacity: next ? 1 : 0,
+        scale: next ? 1 : 0.92,
+        x: next ? 0 : 12,
+        duration: next ? 0.26 : 0.18,
+        ease: next ? 'back.out(1.6)' : 'power2.in',
+      });
+    };
+
+    let isDraggingLift = false;
+    let liftDragStartY = 0;
+    let liftDidDrag = false;
+    let liftSuppressClick = false;
+    let liftDragTarget = 0;
+
+    const updateScrollFromLiftPointer = (clientY: number) => {
+      if (!shaft || !cwWeight) return;
+      const shaftRect = shaft.getBoundingClientRect();
+      const weightH = cwWeight.offsetHeight || 48;
+      const minClientY = shaftRect.top + 40 + weightH / 2;
+      const maxClientY = shaftRect.bottom - 12 - weightH / 2;
+      const span = Math.max(40, maxClientY - minClientY);
+      const norm = Math.max(0, Math.min(1, (clientY - minClientY) / span));
+      liftDragTarget = norm;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo({ top: norm * maxScroll, behavior: 'instant' as ScrollBehavior });
+    };
+
+    const endLiftDrag = (pointerId?: number) => {
+      if (!isDraggingLift) return;
+      isDraggingLift = false;
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+      document.documentElement.style.scrollBehavior = '';
+      if (pointerId !== undefined && cwWeight) {
+        try {
+          if (cwWeight.hasPointerCapture(pointerId)) cwWeight.releasePointerCapture(pointerId);
+        } catch {
+          // Ignore if already released
+        }
+      }
+      if (liftDidDrag) {
+        liftSuppressClick = true;
+        window.setTimeout(() => {
+          liftSuppressClick = false;
+        }, 80);
+      }
+    };
+
+    cwWeight?.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (!gateOpened) return;
+      isDraggingLift = true;
+      liftDragStartY = e.clientY;
+      liftDidDrag = false;
+      try {
+        cwWeight.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if unsupported
+      }
+    });
+
+    cwWeight?.addEventListener('pointermove', (e) => {
+      if (!isDraggingLift) return;
+      if (!liftDidDrag && Math.abs(e.clientY - liftDragStartY) > 5) {
+        liftDidDrag = true;
+        unlockAudio();
+        playTick();
+        document.body.style.cursor = 'grabbing';
+        document.body.style.userSelect = 'none';
+        document.documentElement.style.scrollBehavior = 'auto';
+      }
+      if (liftDidDrag) {
+        updateScrollFromLiftPointer(e.clientY);
+      }
+    });
+
+    cwWeight?.addEventListener('pointerup', (e) => endLiftDrag(e.pointerId));
+    cwWeight?.addEventListener('pointercancel', (e) => endLiftDrag(e.pointerId));
+
+    cwWeight?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (liftSuppressClick) {
+        liftSuppressClick = false;
+        return;
+      }
+      unlockAudio();
+      playLeverClunk();
+      setLiftBubbleOpen(!liftBubbleOpen);
+    });
+
+    liftBubbleClose?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playTick();
+      setLiftBubbleOpen(false);
+    });
+
+    const onDocClick = (e: MouseEvent) => {
+      if (!liftBubbleOpen) return;
+      const target = e.target as Node | null;
+      if (liftBubble?.contains(target) || cwWeight?.contains(target)) return;
+      setLiftBubbleOpen(false);
+    };
+    document.addEventListener('click', onDocClick);
+
+    const onDocKeydown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && liftBubbleOpen) setLiftBubbleOpen(false);
+    };
+    document.addEventListener('keydown', onDocKeydown);
+
+    // Piston & Conveyor Belt targets
+    const crankPin = document.querySelector<SVGCircleElement>('[data-crank-pin]');
+    const pistonRod = document.querySelector<SVGLineElement>('[data-piston-rod]');
+    const pistonHead = document.querySelector<SVGGElement>('[data-piston-head]');
+    const pistonPsi = document.querySelector<HTMLElement>('[data-piston-psi]');
+    const pistonNeedle = document.querySelector<SVGLineElement>('[data-piston-needle]');
+    const beltTeeth = Array.from(document.querySelectorAll<SVGLineElement>('.belt-teeth'));
+    const beltWheels = Array.from(document.querySelectorAll<HTMLElement>('.belt-wheel'));
+
+    // 3. Real-Time Gear Train, Counterweight & Piston Engine Physics
+    let targetProgress = 0;
+    let cwPos = 0; // normalized 0..1 with spring inertia
+    let cwVel = 0;
+    let cwSwing = 0;
+    let cwSwingVel = 0;
+    let prevProgress = 0;
+    let lastFrame = performance.now();
+
+    // Slanted Riso Gate scroll lock & idle gear motion
+    let gateOpened = fromAbyss || reduced;
+    const lockScrollForGate = (locked: boolean) => {
+      document.documentElement.style.overflow = locked ? 'hidden' : '';
+      document.body.style.overflow = locked ? 'hidden' : '';
+    };
+    if (!gateOpened) {
+      window.scrollTo(0, 0);
+      lockScrollForGate(true);
+    }
+
+    const stepClockwork = (now: number) => {
+      const dt = Math.min(0.032, Math.max(0.004, (now - lastFrame) / 1000));
+      lastFrame = now;
+
+      const deltaP = targetProgress - prevProgress;
+      prevProgress = targetProgress;
+
+      if (!reduced) {
+        if (!gateOpened && gateBgGear) {
+          gateBgGear.style.transform = `rotate(${((now * 0.012) % 360).toFixed(2)}deg)`;
+        }
+
+        // Spring-damped counterweight inertia along the right shaft (tighter follow while user drags)
+        if (isDraggingLift && liftDidDrag) {
+          cwPos += (liftDragTarget - cwPos) * Math.min(1, dt * 24);
+          cwVel = 0;
+        } else {
+          const acc = 135 * (targetProgress - cwPos) - 16 * cwVel;
+          cwVel += acc * dt;
+          cwPos = Math.max(-0.03, Math.min(1.03, cwPos + cwVel * dt));
+        }
+
+        // Micro pendulum sway on fast scroll starts/stops
+        if (Math.abs(deltaP) > 0.001) {
+          cwSwingVel += Math.max(-18, Math.min(18, deltaP * 480));
+        }
+        cwSwingVel += (-55 * cwSwing - 4.2 * cwSwingVel) * dt;
+        cwSwing = Math.max(-8, Math.min(8, cwSwing + cwSwingVel * dt));
+
+        const shaftH = shaft?.clientHeight || 420;
+        const weightH = cwWeight?.offsetHeight || 48;
+        const minY = 40;
+        const maxY = Math.max(minY + 40, shaftH - weightH - 12);
+        const curY = minY + cwPos * (maxY - minY);
+
+        if (cwWeight) {
+          cwWeight.style.transform = `translate3d(0, ${curY.toFixed(2)}px, 0) rotate(${cwSwing.toFixed(2)}deg)`;
+        }
+        if (cwCableLine) {
+          cwCableLine.setAttribute('y2', (curY + 2).toFixed(1));
+        }
+        if (cwPulley) {
+          cwPulley.style.transform = `rotate(${(cwPos * 720).toFixed(1)}deg)`;
+        }
+        if (liftBubble) {
+          const cartCenterY = 56 + curY + weightH / 2;
+          const bubbleH = liftBubble.offsetHeight || 228;
+          const bubbleTop = Math.max(68, Math.min(window.innerHeight - bubbleH - 16, cartCenterY - bubbleH * 0.42));
+          liftBubble.style.top = `${bubbleTop.toFixed(1)}px`;
+          if (liftBubbleTail) {
+            const tailTop = Math.max(22, Math.min(bubbleH - 28, cartCenterY - bubbleTop - 8));
+            liftBubbleTail.style.top = `${tailTop.toFixed(1)}px`;
+          }
+        }
+
+        // Servo motor velocity + scroll torque drives crankshaft piston & timing belt
+        const baseTargetSpeed = servoActive ? 6.4 : 0;
+        servoSpeed += (baseTargetSpeed - servoSpeed) * Math.min(1, dt * 6);
+        const scrollBoost = Math.abs(deltaP) * 900;
+        crankKickVel *= Math.exp(-5.8 * dt);
+        if (crankKickVel < 0.04) crankKickVel = 0;
+
+        const driveVel = servoSpeed + Math.min(16, scrollBoost + crankKickVel);
+        crankAngle += driveVel * dt;
+
+        const rpm = Math.round((driveVel / 22.4) * 3600);
+        if (servoRpm) servoRpm.textContent = String(rpm).padStart(4, '0');
+        if (servoRotor) {
+          servoRotor.style.transform = `rotate(${((crankAngle * 180) / Math.PI).toFixed(1)}deg)`;
+        }
+
+        // Exact slider-crank piston geometry (cx=28, cy=36, r=14, L=72)
+        const pinX = 28 + 14 * Math.cos(crankAngle);
+        const pinY = 36 + 14 * Math.sin(crankAngle);
+        const pistonX = pinX + Math.sqrt(Math.max(1, 72 * 72 - (pinY - 36) ** 2));
+
+        if (crankPin) {
+          crankPin.setAttribute('cx', pinX.toFixed(1));
+          crankPin.setAttribute('cy', pinY.toFixed(1));
+        }
+        if (pistonRod) {
+          pistonRod.setAttribute('x1', pinX.toFixed(1));
+          pistonRod.setAttribute('y1', pinY.toFixed(1));
+          pistonRod.setAttribute('x2', (pistonX - 4).toFixed(1));
+          pistonRod.setAttribute('y2', '36');
+        }
+        if (pistonHead) {
+          pistonHead.setAttribute('transform', `translate(${pistonX.toFixed(1)} 36)`);
+        }
+
+        // Analog PSI pressure gauge responds smoothly to RPM & stroke
+        const psi = Math.min(99, Math.max(18, Math.round(24 + (rpm / 3600) * 65 + Math.sin(crankAngle) * 6)));
+        if (pistonPsi) pistonPsi.textContent = String(psi);
+        if (pistonNeedle) {
+          const needleDeg = -52 + ((psi - 18) / 81) * 104;
+          pistonNeedle.setAttribute('transform', `rotate(${needleDeg.toFixed(1)} 29 28)`);
+        }
+
+        // Timing conveyor belt & Radio EQ bars
+        const beltDeg = (crankAngle * 180) / Math.PI;
+        beltWheels.forEach((w) => {
+          w.style.transform = `rotate(${beltDeg.toFixed(1)}deg)`;
+        });
+        beltTeeth.forEach((t) => {
+          t.setAttribute('stroke-dashoffset', (-(crankAngle * 14) % 16).toFixed(1));
+        });
+
+        // Now Playing EQ visualizer bars — animate only when live music is actively playing
+        if (liveMusicPlaying) {
+          radioBars.forEach((bar, i) => {
+            const h = 4 + Math.abs(Math.sin(now * 0.008 + i * 1.4)) * 9;
+            bar.style.height = `${h.toFixed(1)}px`;
+          });
+        } else {
+          const restHeights = [4, 7, 5];
+          radioBars.forEach((bar, i) => {
+            bar.style.height = `${restHeights[i % restHeights.length]}px`;
+          });
+        }
+      }
+
+      rafId = window.requestAnimationFrame(stepClockwork);
+    };
+    let rafId = window.requestAnimationFrame(stepClockwork);
+
+    // Meshed Tooth Gear Rotation synced accurately to Scroll Progress (0..1)
+    const driveMeshedGears = (progress: number) => {
+      targetProgress = progress;
+      if (tensionPct) {
+        tensionPct.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}%`;
+      }
+
+      const baseDeg = progress * 720;
+      if (Math.abs(baseDeg - lastScrollDeg) >= 28) {
+        lastScrollDeg = baseDeg;
+        playGearRatchet();
+      }
+
+      if (reduced) return;
+      // 16T : 12T : 8T exact alternating gear ratio
+      if (railGearA) railGearA.style.transform = `rotate(${baseDeg.toFixed(1)}deg)`;
+      if (railGearB) railGearB.style.transform = `rotate(${(-baseDeg * (16 / 12)).toFixed(1)}deg)`;
+      if (railGearC) railGearC.style.transform = `rotate(${(baseDeg * (16 / 8)).toFixed(1)}deg)`;
+
+      // Ambient background gears inside chapters
+      if (ch1GearA) ch1GearA.style.transform = `rotate(${(baseDeg * 0.45).toFixed(1)}deg)`;
+      if (ch1GearB) ch1GearB.style.transform = `rotate(${(-baseDeg * 0.68).toFixed(1)}deg)`;
+      if (ch2GearA) ch2GearA.style.transform = `rotate(${(baseDeg * 0.5).toFixed(1)}deg)`;
+      if (ch2GearB) ch2GearB.style.transform = `rotate(${(-baseDeg * 0.7).toFixed(1)}deg)`;
+      if (ch3Gear) ch3Gear.style.transform = `rotate(${(baseDeg * 0.4).toFixed(1)}deg)`;
+    };
+
+    const rackCorners = document.getElementById('rack-corner-pulleys');
+    const rackSignsLayer = document.getElementById('rack-signs-layer');
+    const rackSparks = document.getElementById('rack-sparks');
+    const ballVisual = document.getElementById('story-ball-visual');
+    const carriagePinion = document.getElementById('carriage-pinion');
+
+    const buildMiniGearPath = (teeth: number, rOuter: number, rRoot: number) => {
+      const step = (Math.PI * 2) / teeth;
+      const pts: string[] = [];
+      for (let i = 0; i < teeth; i++) {
+        const a0 = i * step;
+        const a1 = a0 + step * 0.16;
+        const a2 = a0 + step * 0.28;
+        const a3 = a0 + step * 0.56;
+        const a4 = a0 + step * 0.68;
+        pts.push(
+          `${i === 0 ? 'M' : 'L'} ${(rRoot * Math.cos(a0)).toFixed(2)} ${(rRoot * Math.sin(a0)).toFixed(2)}`,
+          `L ${(rRoot * Math.cos(a1)).toFixed(2)} ${(rRoot * Math.sin(a1)).toFixed(2)}`,
+          `L ${(rOuter * Math.cos(a2)).toFixed(2)} ${(rOuter * Math.sin(a2)).toFixed(2)}`,
+          `L ${(rOuter * Math.cos(a3)).toFixed(2)} ${(rOuter * Math.sin(a3)).toFixed(2)}`,
+          `L ${(rRoot * Math.cos(a4)).toFixed(2)} ${(rRoot * Math.sin(a4)).toFixed(2)}`,
+        );
+      }
+      return `${pts.join(' ')} Z`;
+    };
+
+    const spawnBumperRipple = (bx: number, by: number) => {
+      if (!rackSparks || reduced) return;
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      ring.setAttribute('cx', bx.toFixed(1));
+      ring.setAttribute('cy', by.toFixed(1));
+      ring.setAttribute('r', '16');
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', '#E04E39');
+      ring.setAttribute('stroke-width', '3');
+      rackSparks.appendChild(ring);
+
+      gsap.to(ring, {
+        attr: { r: 38, 'stroke-width': 0.5 },
+        opacity: 0,
+        duration: 0.42,
+        ease: 'power2.out',
+        onComplete: () => ring.remove(),
+      });
+    };
+
+    const kickMachineEnergy = () => {
+      crankKickVel = Math.min(18, crankKickVel + 10.5);
+      cwSwingVel += (Math.random() > 0.5 ? 1 : -1) * 16;
+      if (railGearA && railGearB && railGearC && !reduced) {
+        gsap.to(railGearA, { rotation: '+=100', duration: 0.32, ease: 'back.out(1.6)' });
+        gsap.to(railGearB, { rotation: '-=133', duration: 0.32, ease: 'back.out(1.6)' });
+        gsap.to(railGearC, { rotation: '+=200', duration: 0.32, ease: 'back.out(1.6)' });
+      }
+    };
+
+    ball?.addEventListener('click', () => {
+      unlockAudio();
+      playBumperPing(3, true);
+      if (ballVisual && carriagePinion && !reduced) {
+        gsap.fromTo(
+          ballVisual,
+          { scale: 1.45 },
+          { scale: 1, svgOrigin: '0 0', duration: 0.42, ease: 'elastic.out(1.2, 0.4)' },
+        );
+        gsap.to(carriagePinion, { rotation: '+=360', duration: 0.45, ease: 'back.out(1.6)' });
+      }
+      const tr = ball.getAttribute('transform') || '';
+      const m = /translate\(([-0-9.]+),\s*([-0-9.]+)\)/.exec(tr);
+      if (m) spawnBumperRipple(Number(m[1]), Number(m[2]));
+      kickMachineEnergy();
+    });
+
+    // 4. Square Rack-and-Pinion Track with Spring Corner Gears & Flip Signs
+    function buildStoryTrack() {
+      if (!mainEl || !haloPath || !bgPath || !fillPath || !ball || nodes.length === 0) return;
+
+      trackCtx?.revert();
+
+      const mainRect = mainEl.getBoundingClientRect();
+      const points = nodes.map((node) => {
+        const r = node.getBoundingClientRect();
+        return {
+          x: r.left - mainRect.left + r.width / 2,
+          y: r.top - mainRect.top + r.height / 2,
+        };
+      });
+
+      const totalH = mainEl.scrollHeight;
+      let d = `M ${points[0].x} 0 L ${points[0].x} ${points[0].y}`;
+      const nodeLengths: number[] = [];
+
+      interface CornerGearSpec {
+        x: number;
+        y: number;
+        fill: string;
+        sign: string;
+        side: 1 | -1;
+      }
+      const cornerSpecs: CornerGearSpec[] = [];
+      const sectionSigns = [
+        ['01 // INTRO', '02 // ABOUT & SKILLS'],
+        ['02 // SKILLS', '03 // PROJECTS'],
+        ['03 // WORK', '04 // CONTACT'],
+      ];
+
+      fillPath.setAttribute('d', d);
+      nodeLengths.push(fillPath.getTotalLength());
+
+      for (let i = 0; i < points.length - 1; i++) {
+        const p1 = points[i];
+        const p2 = points[i + 1];
+        // Place the 90-deg horizontal bus cleanly in the open seam right above the next chapter
+        const turnY = Math.max(p1.y + 84, p2.y - 46);
+        const pair = sectionSigns[i] || ['PART A', 'PART B'];
+        const leftRight1: 1 | -1 = p1.x < mainRect.width * 0.5 ? 1 : -1;
+        const leftRight2: 1 | -1 = p2.x < mainRect.width * 0.5 ? 1 : -1;
+
+        if (Math.abs(p1.x - p2.x) > 4) {
+          d += ` L ${p1.x} ${turnY} L ${p2.x} ${turnY} L ${p2.x} ${p2.y}`;
+          cornerSpecs.push(
+            { x: p1.x, y: turnY, fill: '#F3C969', sign: pair[0], side: leftRight1 },
+            { x: p2.x, y: turnY, fill: '#CEE57B', sign: pair[1], side: leftRight2 },
+          );
+        } else {
+          d += ` L ${p2.x} ${p2.y}`;
+          cornerSpecs.push({ x: p1.x, y: turnY, fill: '#F3C969', sign: pair[1], side: leftRight1 });
+        }
+        fillPath.setAttribute('d', d);
+        nodeLengths.push(fillPath.getTotalLength());
+      }
+
+      const last = points[points.length - 1];
+      d += ` L ${last.x} ${totalH - 28}`;
+
+      const pathGearShape = buildMiniGearPath(10, 16, 12);
+      interface CornerGearItem {
+        wrap: SVGGElement;
+        spin: SVGGElement;
+        flag: SVGGElement;
+        x: number;
+        y: number;
+        side: 1 | -1;
+        idx: number;
+        angle: number;
+        hitCooldown: boolean;
+        hideTimer: number | null;
+      }
+      const cornerGears: CornerGearItem[] = [];
+
+      if (rackCorners && rackSignsLayer) {
+        rackCorners.innerHTML = cornerSpecs
+          .map(
+            (g, idx) =>
+              `<g data-bumper="${idx}" transform="translate(${g.x.toFixed(1)} ${g.y.toFixed(1)})" class="cursor-pointer">` +
+              `<g data-bumper-cap>` +
+              `<path d="${pathGearShape}" fill="${g.fill}" stroke="#1B1C20" stroke-width="2.2" stroke-linejoin="round" />` +
+              `<circle cx="0" cy="0" r="5" fill="#FCFBF8" stroke="#1B1C20" stroke-width="1.8" />` +
+              `<circle cx="0" cy="0" r="2.2" fill="#E04E39" />` +
+              `</g></g>`,
+          )
+          .join('');
+
+        // Put flip signs in the z-30 overlay layer & always hinge inward from the gear
+        rackSignsLayer.innerHTML = cornerSpecs
+          .map((g, idx) => {
+            const signW = g.sign.length * 6.8 + 18;
+            const flagX = g.side > 0 ? 22 : -(22 + signW);
+            return (
+              `<g transform="translate(${(g.x + flagX).toFixed(1)} ${(g.y - 12).toFixed(1)})">` +
+              `<g data-bumper-flag="${idx}" data-flag-side="${g.side}" style="opacity: 0;">` +
+              `<rect x="0" y="0" width="${signW.toFixed(0)}" height="24" rx="6" fill="#FCFBF8" stroke="#1B1C20" stroke-width="2" />` +
+              `<text x="${(signW / 2).toFixed(1)}" y="15.5" text-anchor="middle" fill="#1B1C20" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800">${g.sign}</text>` +
+              `</g></g>`
+            );
+          })
+          .join('');
+
+        const triggerCornerHit = (item: CornerGearItem, fromClick = false) => {
+          const nowMs = performance.now();
+          if (fromClick || nowMs - lastCornerHitMs > 420) {
+            lastCornerHitMs = nowMs;
+            playBumperPing(item.idx, fromClick);
+            kickMachineEnergy();
+          }
+          spawnBumperRipple(item.x, item.y);
+
+          if (!reduced) {
+            gsap.to(item, {
+              angle: item.angle + 180,
+              duration: 0.42,
+              ease: 'back.out(1.6)',
+              onUpdate: () => {
+                item.spin.setAttribute('transform', `rotate(${item.angle.toFixed(1)})`);
+              },
+            });
+
+            gsap.fromTo(
+              item.wrap,
+              { scale: 1.24 },
+              { scale: 1, svgOrigin: `${item.x.toFixed(1)} ${item.y.toFixed(1)}`, duration: 0.42, ease: 'elastic.out(1.2, 0.45)' },
+            );
+
+            if (item.hideTimer !== null) window.clearTimeout(item.hideTimer);
+            gsap.killTweensOf(item.flag);
+            const pivotOrigin = item.side > 0 ? '0% 50%' : '100% 50%';
+            const startRot = item.side > 0 ? -14 : 14;
+            gsap.fromTo(
+              item.flag,
+              { opacity: 0, scaleX: 0.35, rotation: startRot, transformOrigin: pivotOrigin },
+              { opacity: 1, scaleX: 1, rotation: 0, duration: 0.32, ease: 'back.out(1.8)' },
+            );
+            item.hideTimer = window.setTimeout(() => {
+              gsap.to(item.flag, { opacity: 0, scaleX: 0.6, duration: 0.22, ease: 'power2.in' });
+            }, 1350);
+          }
+        };
+
+        rackCorners.querySelectorAll<SVGGElement>('[data-bumper]').forEach((wrap, idx) => {
+          const spin = wrap.querySelector<SVGGElement>('[data-bumper-cap]');
+          const flag = rackSignsLayer.querySelector<SVGGElement>(`[data-bumper-flag="${idx}"]`);
+          const spec = cornerSpecs[idx];
+          if (!spin || !flag || !spec) return;
+          const item: CornerGearItem = {
+            wrap,
+            spin,
+            flag,
+            x: spec.x,
+            y: spec.y,
+            side: spec.side,
+            idx,
+            angle: 0,
+            hitCooldown: false,
+            hideTimer: null,
+          };
+          cornerGears.push(item);
+
+          wrap.addEventListener('pointerenter', () => {
+            if (reduced) return;
+            playTick();
+            item.angle += 36;
+            spin.setAttribute('transform', `rotate(${item.angle.toFixed(1)})`);
+          });
+          wrap.addEventListener('click', (e) => {
+            e.stopPropagation();
+            unlockAudio();
+            triggerCornerHit(item, true);
+          });
+        });
+
+        haloPath.setAttribute('d', d);
+        bgPath.setAttribute('d', d);
+        fillPath.setAttribute('d', d);
+
+        const totalLen = fillPath.getTotalLength();
+        const startLen = nodeLengths[0];
+        const endLen = nodeLengths[nodeLengths.length - 1];
+        let prevLen = startLen;
+
+        fillPath.style.strokeDasharray = `${totalLen}`;
+
+        // Pre-sample path lengths -> Y for matching carriage directly to current viewport reading band
+        const sampleSteps = 160;
+        const lenSamples: Array<{ len: number; y: number }> = [];
+        for (let s = 0; s <= sampleSteps; s++) {
+          const slen = startLen + (s / sampleSteps) * (endLen - startLen);
+          lenSamples.push({ len: slen, y: fillPath.getPointAtLength(slen).y });
+        }
+
+        const lenForTargetY = (targetY: number): number => {
+          if (targetY <= lenSamples[0].y) return startLen;
+          for (let s = 1; s < lenSamples.length; s++) {
+            const a = lenSamples[s - 1];
+            const b = lenSamples[s];
+            if (targetY <= b.y) {
+              const span = Math.max(0.01, b.y - a.y);
+              const u = Math.max(0, Math.min(1, (targetY - a.y) / span));
+              return a.len + u * (b.len - a.len);
+            }
+          }
+          return endLen;
+        };
+
+        const setBallAtLength = (len: number, silent = false) => {
+          const pt = fillPath.getPointAtLength(len);
+          const dir = len >= prevLen ? 1 : -1;
+          const deltaLen = len - prevLen;
+          prevLen = len;
+
+          ball.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+          if (carriagePinion) {
+            carriagePinion.setAttribute('transform', `rotate(${((len - startLen) * 1.15).toFixed(1)})`);
+          }
+          fillPath.style.strokeDashoffset = `${Math.max(0, totalLen - len)}`;
+
+          if (silent) return;
+
+          const liveMainTop = mainEl.getBoundingClientRect().top;
+
+          for (const g of cornerGears) {
+            const screenY = liveMainTop + g.y;
+            const visibleOnScreen = screenY >= 56 && screenY <= window.innerHeight - 12;
+            const dist = Math.hypot(pt.x - g.x, pt.y - g.y);
+
+            if (!visibleOnScreen) {
+              // Hide immediately if already scrolled offscreen and mark ready when re-entering
+              if (g.hitCooldown) {
+                g.hitCooldown = false;
+              }
+              continue;
+            }
+
+            if (dist < 42) {
+              if (!g.hitCooldown) {
+                g.hitCooldown = true;
+                triggerCornerHit(g);
+                if (ballVisual && !reduced) {
+                  gsap
+                    .timeline()
+                    .to(ballVisual, {
+                      y: -dir * 12,
+                      scale: 1.28,
+                      svgOrigin: '0 0',
+                      duration: 0.1,
+                      ease: 'power2.out',
+                    })
+                    .to(ballVisual, {
+                      y: 0,
+                      scale: 1,
+                      svgOrigin: '0 0',
+                      duration: 0.32,
+                      ease: 'elastic.out(1.25, 0.45)',
+                    });
+                }
+              }
+              g.angle -= deltaLen * 1.4;
+              g.spin.setAttribute('transform', `rotate(${g.angle.toFixed(1)})`);
+            } else if (dist > 68) {
+              g.hitCooldown = false;
+            }
+          }
+        };
+
+        const curMainTop = mainEl.getBoundingClientRect().top;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const curProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        const curFocusY = window.innerHeight * (0.16 + curProgress * 0.74) - curMainTop;
+        let initialLen = lenForTargetY(curFocusY);
+        if (curProgress <= 0.01) initialLen = startLen;
+        else if (curProgress >= 0.985) initialLen = endLen;
+
+        prevLen = initialLen;
+        const state = { len: initialLen };
+        const tweenLen = gsap.quickTo(state, 'len', {
+          duration: 0.22,
+          ease: 'power2.out',
+          onUpdate: () => setBallAtLength(state.len),
+        });
+
+        setBallAtLength(initialLen, true);
+
+        trackCtx = gsap.context(() => {
+          ScrollTrigger.create({
+            trigger: mainEl,
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: (self) => {
+              // Sweep focus line down viewport from top node (16%) to bottom node (90%) so carriage stays visible & reaches the end cleanly
+              const curMainTop = mainEl.getBoundingClientRect().top;
+              const focusFrac = 0.16 + self.progress * 0.74;
+              const focusYInMain = window.innerHeight * focusFrac - curMainTop;
+              let targetLen = lenForTargetY(focusYInMain);
+              if (self.progress <= 0.01) targetLen = startLen;
+              else if (self.progress >= 0.985) targetLen = endLen;
+              tweenLen(targetLen);
+              driveMeshedGears(self.progress);
+            },
+          });
+
+          document.querySelectorAll('.story-chapter').forEach((sec, idx) => {
+            const node = nodes[idx];
+
+            ScrollTrigger.create({
+              trigger: sec,
+              start: 'top 55%',
+              end: 'bottom 45%',
+              onEnter: () => activateChapter(sec, node, idx),
+              onEnterBack: () => activateChapter(sec, node, idx),
+            });
+          });
+        });
+      }
+    }
+
+    function initChapterReveals() {
+      if (reduced) return;
+      document.querySelectorAll('.story-chapter').forEach((sec, idx) => {
+        const content = sec.querySelector<HTMLElement>('.chapter-content');
+        if (!content || idx === 0) return;
+        gsap.from(content, {
+          y: 26,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 76%',
+            once: true,
+          },
+        });
+      });
+    }
+
+    function activateChapter(sec: Element, activeNode: HTMLElement | undefined, idx: number) {
+      const chId = sec.getAttribute('data-chapter') || String(idx + 1).padStart(2, '0');
+      const changed = chId !== lastActiveChapter;
+      lastActiveChapter = chId;
+
+      if (changed && idx > 0 && gateOpened) {
+        playChapterPlink(idx);
+      }
+
+      if (cwBadge) cwBadge.textContent = chId;
+      railNavs.forEach((n, rIdx) => n.classList.toggle('is-active', rIdx === idx));
+
+      nodes.forEach((n) => {
+        const isCurrent = n === activeNode;
+        n.style.scale = isCurrent ? '1.3' : '1';
+        n.style.boxShadow = isCurrent ? '0 0 0 4px #E04E39' : 'none';
+      });
+    }
+
+    // 5. Slanted Riso Shutter Gate & Meshed Gear Unlatch Reveal
+    initChapterReveals();
+    buildStoryTrack();
+
+    if (fromAbyss || reduced) {
+      if (fromAbyss) window.history.replaceState({}, '', window.location.pathname);
+      if (workshopGate) workshopGate.style.display = 'none';
+      lockScrollForGate(false);
+    } else {
+      let pulseTween: gsap.core.Tween | null = null;
+      if (gateLedDot) {
+        pulseTween = gsap.fromTo(
+          gateLedDot,
+          { scale: 0.85, opacity: 0.5 },
+          { scale: 1.2, opacity: 1, duration: 0.9, repeat: -1, yoyo: true, ease: 'sine.inOut' },
+        );
+      }
+
+      const heroContent = document.querySelector<HTMLElement>('#ch-01 .chapter-content');
+      if (heroContent) {
+        gsap.set(heroContent, { y: 24, opacity: 0 });
+      }
+
+      const unlockGate = () => {
+        if (gateOpened) return;
+        gateOpened = true;
+        pulseTween?.kill();
+
+        unlockAudio();
+        playTick();
+        playLatchRelease();
+        syncSfxBtn();
+
+        if (gateLatchBtn) gateLatchBtn.disabled = true;
+
+        const gateTl = gsap.timeline({
+          onComplete: () => {
+            if (workshopGate) workshopGate.style.display = 'none';
+            lockScrollForGate(false);
+            ScrollTrigger.refresh();
+          },
+        });
+
+        // 1. Spin meshed drive & idler gears while retracting the locking pins
+        if (gateGearMain) {
+          gateTl.to(gateGearMain, { rotation: '+=150', duration: 0.36, ease: 'back.out(1.4)' }, 0);
+        }
+        if (gateGearSub) {
+          gateTl.to(gateGearSub, { rotation: '-=225', duration: 0.36, ease: 'back.out(1.4)' }, 0);
+        }
+        if (gatePinTop) {
+          gateTl.to(gatePinTop, { y: 18, opacity: 0, duration: 0.22, ease: 'power2.in' }, 0);
+        }
+        if (gatePinBottom) {
+          gateTl.to(gatePinBottom, { y: -18, opacity: 0, duration: 0.22, ease: 'power2.in' }, 0);
+        }
+        if (gateLatchWrap) {
+          gateTl.to(gateLatchWrap, { scale: 0.92, opacity: 0, duration: 0.2, ease: 'power2.in' }, 0.2);
+        }
+
+        // 2. Slide slanted shutters smoothly apart to expose the bright workshop
+        if (gateShutterTop) {
+          gateTl.to(gateShutterTop, { yPercent: -135, duration: 0.68, ease: 'power3.inOut' }, 0.22);
+        }
+        if (gateShutterBottom) {
+          gateTl.to(gateShutterBottom, { yPercent: 135, duration: 0.68, ease: 'power3.inOut' }, 0.22);
+        }
+
+        // 3. Hero settles in + chime + background gears catch motion
+        gateTl.call(() => playBumperPing(2, true), [], 0.34);
+        if (heroContent) {
+          gateTl.to(heroContent, { y: 0, opacity: 1, duration: 0.58, ease: 'power3.out' }, 0.36);
+        }
+        if (ch1GearA) {
+          gateTl.to(ch1GearA, { rotation: '+=64', duration: 0.75, ease: 'power2.out' }, 0.3);
+        }
+        if (ch1GearB) {
+          gateTl.to(ch1GearB, { rotation: '-=96', duration: 0.75, ease: 'power2.out' }, 0.3);
+        }
+      };
+
+      gateLatchBtn?.addEventListener('pointerenter', () => {
+        if (gateOpened) return;
+        if (gateGearMain) gsap.to(gateGearMain, { rotation: 18, duration: 0.28, ease: 'power2.out' });
+        if (gateGearSub) gsap.to(gateGearSub, { rotation: -27, duration: 0.28, ease: 'power2.out' });
+      });
+      gateLatchBtn?.addEventListener('pointerleave', () => {
+        if (gateOpened) return;
+        if (gateGearMain) gsap.to(gateGearMain, { rotation: 0, duration: 0.3, ease: 'power2.out' });
+        if (gateGearSub) gsap.to(gateGearSub, { rotation: 0, duration: 0.3, ease: 'power2.out' });
+      });
+      gateLatchBtn?.addEventListener('click', unlockGate);
+    }
+
+    // 6. Live Telemetry Sync (Spotify/Last.fm Radio, Discord Presence, WakaTime, GitHub Commit)
+    interface TelemetryTrack {
+      isPlaying?: boolean;
+      title?: string;
+      artist?: string;
+      albumImageUrl?: string | null;
+      songUrl?: string;
+      source?: string;
+      appName?: string;
+      recent?: {
+        title?: string;
+        artist?: string;
+        albumImageUrl?: string | null;
+        songUrl?: string;
+      } | null;
+    }
+
+    const syncMusicAndDiscord = async () => {
+      const liftMusicBadge = document.getElementById('lift-music-badge');
+      const liftMusicCover = document.getElementById('lift-music-cover') as HTMLImageElement | null;
+      const liftMusicLink = document.getElementById('lift-music-link') as HTMLAnchorElement | null;
+      const liftMusicTitle = document.getElementById('lift-music-title');
+      const liftMusicArtist = document.getElementById('lift-music-artist');
+
+      const liftDiscordAvatar = document.getElementById('lift-discord-avatar') as HTMLImageElement | null;
+      const liftDiscordFallback = document.getElementById('lift-discord-fallback');
+      const liftDiscordDot = document.getElementById('lift-discord-dot');
+      const liftDiscordName = document.getElementById('lift-discord-name');
+      const liftDiscordHandle = document.getElementById('lift-discord-handle');
+      const liftDiscordStatus = document.getElementById('lift-discord-status');
+      const liftDiscordActivity = document.getElementById('lift-discord-activity');
+
+      try {
+        const res = await fetch('/api/now-playing', { cache: 'no-store' });
+        if (res.ok) {
+          const data = (await res.json()) as TelemetryTrack;
+          const activeTrack = data.isPlaying ? data : data.recent;
+          liveMusicPlaying = Boolean(data.isPlaying);
+
+          if (activeTrack?.title) {
+            if (liftMusicTitle) liftMusicTitle.textContent = activeTrack.title;
+            if (liftMusicArtist) liftMusicArtist.textContent = activeTrack.artist || 'Unknown Artist';
+
+            if (liftMusicLink) {
+              if (activeTrack.songUrl) {
+                liftMusicLink.href = activeTrack.songUrl;
+                liftMusicLink.target = '_blank';
+                liftMusicLink.rel = 'noopener noreferrer';
+                liftMusicLink.classList.add('hover:text-[var(--accent-dot)]', 'cursor-pointer');
+              } else {
+                liftMusicLink.removeAttribute('href');
+                liftMusicLink.removeAttribute('target');
+                liftMusicLink.removeAttribute('rel');
+                liftMusicLink.classList.remove('hover:text-[var(--accent-dot)]', 'cursor-pointer');
+              }
+            }
+
+            if (liftMusicCover) {
+              if (activeTrack.albumImageUrl) {
+                liftMusicCover.src = activeTrack.albumImageUrl;
+                liftMusicCover.alt = `${activeTrack.title} cover art`;
+                liftMusicCover.classList.remove('hidden');
+              } else {
+                liftMusicCover.classList.add('hidden');
+              }
+            }
+
+            const srcLabel = (data.appName || data.source || 'lastfm').toUpperCase();
+            if (liftMusicBadge) liftMusicBadge.textContent = data.isPlaying ? `${srcLabel} LIVE` : 'LAST PLAYED';
+          } else {
+            liveMusicPlaying = false;
+            if (liftMusicBadge) liftMusicBadge.textContent = 'STANDBY';
+            if (liftMusicTitle) liftMusicTitle.textContent = 'Nothing playing right now';
+            if (liftMusicArtist) liftMusicArtist.textContent = 'Spotify / Last.fm standby';
+          }
+        }
+      } catch {
+        // Leave graceful defaults on offline/network errors
+      }
+
+      try {
+        const res = await fetch('/api/get-discord-status', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = (await res.json()) as {
+            success?: boolean;
+            data?: {
+              discord_status?: 'online' | 'idle' | 'dnd' | 'offline';
+              discord_user?: {
+                id: string;
+                username: string;
+                global_name?: string | null;
+                avatar?: string | null;
+              };
+              activities?: Array<{ type: number; name: string; state?: string; details?: string }>;
+            };
+          };
+          const d = payload?.data;
+          if (d?.discord_status) {
+            const statusMap: Record<string, { short: string; bg: string }> = {
+              online: { short: 'Online', bg: 'bg-[var(--bg-cool)]' },
+              idle: { short: 'Idle', bg: 'bg-[var(--bg-warm)]' },
+              dnd: { short: 'DND', bg: 'bg-[var(--accent-dot)]' },
+              offline: { short: 'Offline', bg: 'bg-[var(--ink-muted)]' },
+            };
+            const st = statusMap[d.discord_status] || statusMap.offline;
+
+            if (liftDiscordStatus) liftDiscordStatus.textContent = st.short;
+            if (liftDiscordDot) {
+              liftDiscordDot.className = `absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--ink)] ${st.bg}`;
+            }
+            if (cwLiveDot) {
+              cwLiveDot.className = `w-1.5 h-1.5 rounded-full ${st.bg} ${
+                d.discord_status !== 'offline' ? 'animate-pulse' : ''
+              }`;
+            }
+
+            if (d.discord_user) {
+              if (liftDiscordName && (d.discord_user.global_name || d.discord_user.username)) {
+                liftDiscordName.textContent = d.discord_user.global_name || d.discord_user.username;
+              }
+              if (liftDiscordHandle && d.discord_user.username) {
+                liftDiscordHandle.textContent = `@${d.discord_user.username}`;
+              }
+              if (liftDiscordAvatar && d.discord_user.avatar) {
+                liftDiscordAvatar.src = `https://cdn.discordapp.com/avatars/${d.discord_user.id}/${d.discord_user.avatar}.png?size=96`;
+                liftDiscordAvatar.classList.remove('hidden');
+                liftDiscordFallback?.classList.add('hidden');
+              }
+            }
+
+            const mainActivity =
+              d.activities?.find((a) => a.type === 0 && a.name !== 'Spotify') ||
+              d.activities?.find((a) => a.type === 4 && a.state);
+            const hasListeningActivity = Boolean(d.activities?.some((a) => a.type === 2));
+            if (mainActivity && liftDiscordActivity) {
+              liftDiscordActivity.textContent =
+                mainActivity.type === 4 && mainActivity.state
+                  ? mainActivity.state
+                  : mainActivity.details || mainActivity.state
+                    ? `${mainActivity.name} — ${mainActivity.details || mainActivity.state}`
+                    : `Active in ${mainActivity.name}`;
+            } else if (liftDiscordActivity) {
+              liftDiscordActivity.textContent = hasListeningActivity
+                ? 'Listening to music'
+                : d.discord_status === 'offline'
+                  ? 'Away from keyboard'
+                  : 'Chilling / browsing';
+            }
+          }
+        }
+      } catch {
+        // Ignore offline/network errors
+      }
+    };
+
+    const syncCodingStats = async () => {
+      try {
+        const res = await fetch('/api/wakatime');
+        if (res.ok) {
+          const payload = (await res.json()) as {
+            configured?: boolean;
+            data?: {
+              human_readable_total?: string;
+              languages?: Array<{ name: string; text: string }>;
+            };
+          };
+          const total = payload?.data?.human_readable_total;
+          const topLang = payload?.data?.languages?.[0]?.name;
+          const sublabel = document.querySelector<HTMLElement>('[data-piston-sublabel]');
+          if (sublabel && total) {
+            sublabel.textContent = topLang ? `${total} coding (7d) • ${topLang}` : `${total} coding (7d)`;
+          }
+        }
+      } catch {
+        // Ignore missing WakaTime key
+      }
+
+      try {
+        const res = await fetch('/api/latest-commit');
+        if (res.ok) {
+          const commit = (await res.json()) as {
+            sha?: string;
+            html_url?: string;
+            message?: string;
+          };
+          const commitLink = document.getElementById('latest-commit-link') as HTMLAnchorElement | null;
+          if (commitLink && commit.message && commit.html_url) {
+            const firstLine = commit.message.split('\n')[0];
+            commitLink.href = commit.html_url;
+            commitLink.textContent = `Latest: ${firstLine}`;
+            commitLink.classList.remove('hidden');
+          }
+        }
+      } catch {
+        // Ignore offline errors
+      }
+
+      const contribGrid = document.getElementById('gh-contrib-grid');
+      const contribTotal = document.getElementById('gh-contrib-total');
+      if (contribGrid) {
+        try {
+          const res = await fetch('/api/github-contributions');
+          if (res.ok) {
+            const data = (await res.json()) as {
+              total?: number;
+              contributions?: Array<{ date: string; count: number; level?: number; intensity?: string | number }>;
+            };
+            const list = (data.contributions || [])
+              .slice()
+              .sort((a, b) => a.date.localeCompare(b.date))
+              .slice(-365);
+
+            if (list.length > 0) {
+              const totalCount =
+                typeof data.total === 'number'
+                  ? data.total
+                  : list.reduce((acc, item) => acc + (Number(item.count) || 0), 0);
+              if (contribTotal) {
+                contribTotal.textContent = `(${totalCount.toLocaleString()} in last year)`;
+              }
+
+              const startDay = new Date(`${list[0].date}T00:00:00Z`).getUTCDay();
+              const padCells = Array.from({ length: startDay }, () => '<span class="w-full aspect-square"></span>').join('');
+              const levelColors = [
+                'bg-[var(--ink)]/10',
+                'bg-[#F3C969]/55',
+                'bg-[#F3C969]',
+                'bg-[#CEE57B]',
+                'bg-[#E04E39]',
+              ];
+
+              const dayCells = list
+                .map((item) => {
+                  const count = Number(item.count) || 0;
+                  const rawLevel = item.level ?? item.intensity;
+                  let lvl = rawLevel !== undefined ? Number(rawLevel) : Number.NaN;
+                  if (Number.isNaN(lvl)) {
+                    lvl = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4;
+                  }
+                  lvl = Math.max(0, Math.min(4, lvl));
+                  const cls = levelColors[lvl];
+                  return `<span title="${count} contribution${count === 1 ? '' : 's'} on ${item.date}" class="w-full aspect-square rounded-[2px] border border-[var(--ink)]/15 ${cls}"></span>`;
+                })
+                .join('');
+
+              contribGrid.innerHTML = padCells + dayCells;
+
+              const ossPanel = document.getElementById('oss-drawer-panel');
+              if (ossPanel?.dataset.open === '1') {
+                buildStoryTrack();
+                ScrollTrigger.refresh();
+              }
+            }
+          } else if (contribTotal) {
+            contribTotal.textContent = '(unavailable)';
+          }
+        } catch {
+          if (contribTotal) contribTotal.textContent = '(unavailable)';
+        }
+      }
+    };
+
+    void syncMusicAndDiscord();
+    void syncCodingStats();
+
+    const telemetryTimer = window.setInterval(() => {
+      if (!document.hidden) void syncMusicAndDiscord();
+    }, 30000);
+
+    let resizeTimer: number | undefined;
+    const onWindowResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        buildStoryTrack();
+        ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener('resize', onWindowResize);
+
+    activeHomeCleanup = () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearInterval(telemetryTimer);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('sfx:state', syncSfxBtn);
+      window.removeEventListener('resize', onWindowResize);
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onDocKeydown);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+      document.documentElement.style.scrollBehavior = '';
+      trackCtx?.revert();
+      ScrollTrigger.getAll().forEach((st) => st.kill());
+      lockScrollForGate(false);
+    };
+    };
+
+    document.addEventListener('astro:page-load', bootPortfolioHome);
+  </script>
+</BaseLayout>

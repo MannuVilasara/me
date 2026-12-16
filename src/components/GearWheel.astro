@@ -1,0 +1,73 @@
+---
+export interface Props {
+  id?: string;
+  teeth?: number;
+  size?: number;
+  variant?: 'ink' | 'warm' | 'cool' | 'card';
+  axleDot?: boolean;
+  className?: string;
+}
+
+const {
+  id,
+  teeth = 12,
+  size = 56,
+  variant = 'warm',
+  axleDot = true,
+  className = '',
+} = Astro.props;
+
+const palette = {
+  ink: { fill: '#1B1C20', stroke: '#1B1C20', hole: '#FCFBF8', pin: '#E04E39' },
+  warm: { fill: '#F3C969', stroke: '#1B1C20', hole: '#FCFBF8', pin: '#E04E39' },
+  cool: { fill: '#CEE57B', stroke: '#1B1C20', hole: '#FCFBF8', pin: '#1B1C20' },
+  card: { fill: '#FCFBF8', stroke: '#1B1C20', hole: '#F7F5F0', pin: '#E04E39' },
+}[variant];
+
+// Generate crisp geometric involute-like gear contour around (50, 50)
+const cx = 50;
+const cy = 50;
+const rOuter = 44;
+const rRoot = 34;
+const step = (Math.PI * 2) / teeth;
+const pts: string[] = [];
+
+for (let i = 0; i < teeth; i++) {
+  const a0 = i * step;
+  const a1 = a0 + step * 0.16;
+  const a2 = a0 + step * 0.28;
+  const a3 = a0 + step * 0.56;
+  const a4 = a0 + step * 0.68;
+
+  const p0 = `${(cx + rRoot * Math.cos(a0)).toFixed(2)} ${(cy + rRoot * Math.sin(a0)).toFixed(2)}`;
+  const p1 = `${(cx + rRoot * Math.cos(a1)).toFixed(2)} ${(cy + rRoot * Math.sin(a1)).toFixed(2)}`;
+  const p2 = `${(cx + rOuter * Math.cos(a2)).toFixed(2)} ${(cy + rOuter * Math.sin(a2)).toFixed(2)}`;
+  const p3 = `${(cx + rOuter * Math.cos(a3)).toFixed(2)} ${(cy + rOuter * Math.sin(a3)).toFixed(2)}`;
+  const p4 = `${(cx + rRoot * Math.cos(a4)).toFixed(2)} ${(cy + rRoot * Math.sin(a4)).toFixed(2)}`;
+
+  pts.push(i === 0 ? `M ${p0}` : `L ${p0}`, `L ${p1}`, `L ${p2}`, `L ${p3}`, `L ${p4}`);
+}
+const gearPath = `${pts.join(' ')} Z`;
+---
+
+<svg
+  id={id}
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  class={`gear-svg gpu-layer ${className}`}
+  aria-hidden="true"
+>
+  <path
+    d={gearPath}
+    fill={palette.fill}
+    stroke={palette.stroke}
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+  <circle cx="50" cy="50" r="21" fill="none" stroke={palette.stroke} stroke-width="2.5" stroke-opacity="0.35" />
+  <line x1="50" y1="26" x2="50" y2="74" stroke={palette.stroke} stroke-width="3" stroke-opacity="0.4" />
+  <line x1="26" y1="50" x2="74" y2="50" stroke={palette.stroke} stroke-width="3" stroke-opacity="0.4" />
+  <circle cx="50" cy="50" r="10.5" fill={palette.hole} stroke={palette.stroke} stroke-width="3.5" />
+  {axleDot && <circle cx="50" cy="50" r="4.2" fill={palette.pin} />}
+</svg>

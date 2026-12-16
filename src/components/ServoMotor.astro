@@ -1,0 +1,68 @@
+---
+import GearWheel from './GearWheel.astro';
+
+export interface Props {
+  id?: string;
+  label?: string;
+  sublabel?: string;
+  className?: string;
+}
+
+const {
+  id = 'main-servo',
+  label = 'RADIO MOTOR',
+  sublabel = 'Powers the music corner',
+  className = '',
+} = Astro.props;
+---
+
+<div
+  id={id}
+  data-servo-root
+  class={`bubble-card rounded-3xl p-4 flex items-center justify-between gap-4 ${className}`}
+>
+  <div class="flex items-center gap-3 min-w-0">
+    <!-- Finned Motor Body + Spinning Rotor Window -->
+    <div class="relative w-16 h-16 shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--ink)] p-1.5 flex items-center justify-center">
+      <!-- Cooling fins on top/bottom -->
+      <div class="absolute inset-x-2 -top-1.5 flex justify-between pointer-events-none">
+        <span class="w-1 h-1.5 bg-[var(--ink)]"></span>
+        <span class="w-1 h-1.5 bg-[var(--ink)]"></span>
+        <span class="w-1 h-1.5 bg-[var(--ink)]"></span>
+        <span class="w-1 h-1.5 bg-[var(--ink)]"></span>
+      </div>
+
+      <!-- Spinning Copper/Marigold Flywheel & Shaft -->
+      <div data-servo-rotor class="gpu-layer flex items-center justify-center">
+        <GearWheel teeth={10} size={44} variant="warm" />
+      </div>
+    </div>
+
+    <div class="min-w-0">
+      <div class="flex items-center gap-1.5">
+        <span
+          data-servo-led
+          class="w-2 h-2 rounded-full bg-[var(--ink-muted)] transition-colors"
+        ></span>
+        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] truncate">
+          {label}
+        </span>
+      </div>
+      <p class="font-display text-base font-extrabold leading-tight mt-0.5">
+        <span data-servo-rpm class="tabular-nums">0000</span>
+        <span class="font-mono text-[11px] font-normal text-[var(--ink-muted)]">SPEED</span>
+      </p>
+      <p class="font-mono text-[10px] text-[var(--ink-muted)] truncate">{sublabel}</p>
+    </div>
+  </div>
+
+  <!-- Physical Toggle Switch -->
+  <button
+    type="button"
+    data-servo-toggle
+    aria-pressed="false"
+    class="shrink-0 rounded-2xl border-2 border-[var(--ink)] bg-[var(--bg-base)] px-3.5 py-2 font-mono text-[11px] font-extrabold text-[var(--ink)] shadow-[0_3px_0_0_var(--ink)] active:translate-y-0.5 cursor-pointer transition-colors"
+  >
+    START
+  </button>
+</div>

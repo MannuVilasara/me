@@ -1,0 +1,58 @@
+---
+export interface Props {
+  id?: string;
+  label: string;
+  targetSelector?: string;
+  toggleTargetId?: string;
+  accent?: 'warm' | 'cool' | 'vermilion' | 'card';
+  cordLength?: number;
+  className?: string;
+}
+
+const {
+  id,
+  label,
+  targetSelector,
+  toggleTargetId,
+  accent = 'card',
+  cordLength = 28,
+  className = '',
+} = Astro.props;
+
+const handleBg = {
+  warm: 'bg-[var(--bg-warm)] text-[var(--ink)]',
+  cool: 'bg-[var(--bg-cool)] text-[var(--ink)]',
+  vermilion: 'bg-[var(--accent-dot)] text-[var(--bg-card)]',
+  card: 'bg-[var(--bg-card)] text-[var(--ink)]',
+}[accent];
+---
+
+<button
+  id={id}
+  type="button"
+  data-pull-trigger
+  data-pull-jump={targetSelector}
+  data-pull-toggle={toggleTargetId}
+  class={`group inline-flex flex-col items-center cursor-pointer focus:outline-none select-none ${className}`}
+>
+  <!-- Top Micro-Pulley -->
+  <span class="relative flex items-center justify-center w-6 h-6 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-card)] shadow-[0_2px_0_0_var(--ink)]">
+    <span class="pull-sheave w-3.5 h-3.5 rounded-full border border-dashed border-[var(--ink)] flex items-center justify-center gpu-layer">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-dot)]"></span>
+    </span>
+  </span>
+
+  <!-- Taut Braided Thread -->
+  <span
+    class="pull-thread block w-[2px] border-l-2 border-dashed border-[var(--ink)] origin-top gpu-layer"
+    style={`height: ${cordLength}px;`}
+  ></span>
+
+  <!-- Pull Ring Handle -->
+  <span
+    class={`pull-ring inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] px-4 py-1.5 font-mono text-xs font-bold shadow-[0_4px_0_0_var(--ink)] group-hover:-translate-y-0.5 transition-transform gpu-layer ${handleBg}`}
+  >
+    <span class="w-2.5 h-2.5 rounded-full border-2 border-current"></span>
+    <span>{label}</span>
+  </span>
+</button>

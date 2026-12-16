@@ -1,0 +1,66 @@
+---
+export interface Props {
+  id?: string;
+  label?: string;
+  className?: string;
+}
+
+const {
+  id,
+  label = 'TIMING BELT // SYNC',
+  className = '',
+} = Astro.props;
+---
+
+<div
+  id={id}
+  data-timing-belt
+  class={`relative flex items-center gap-3 px-4 sm:px-8 py-2 select-none pointer-events-none ${className}`}
+  aria-hidden="true"
+>
+  <!-- Left Pulley Wheel -->
+  <span class="belt-wheel w-6 h-6 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-card)] flex items-center justify-center shrink-0 gpu-layer">
+    <span class="w-2.5 h-0.5 bg-[var(--ink)]"></span>
+  </span>
+
+  <!-- Animated Belt Track -->
+  <div class="relative flex-1 h-4 flex items-center">
+    <svg class="w-full h-4 overflow-visible" preserveAspectRatio="none">
+      <line
+        x1="0"
+        y1="4"
+        x2="100%"
+        y2="4"
+        stroke="#1B1C20"
+        stroke-width="2.5"
+      />
+      <line
+        class="belt-teeth"
+        x1="0"
+        y1="8"
+        x2="100%"
+        y2="8"
+        stroke="#E04E39"
+        stroke-width="3"
+        stroke-dasharray="6 10"
+        stroke-dashoffset="0"
+      />
+      <line
+        x1="0"
+        y1="12"
+        x2="100%"
+        y2="12"
+        stroke="#1B1C20"
+        stroke-width="2.5"
+      />
+    </svg>
+    <span class="absolute left-1/2 -translate-x-1/2 rounded-full border border-[var(--ink)] bg-[var(--bg-card)] px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-widest text-[var(--ink)]">
+      {label}
+    </span>
+  </div>
+
+  <!-- Right Pulley Wheel -->
+  <span class="belt-wheel w-6 h-6 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-card)] flex items-center justify-center shrink-0 gpu-layer">
+    <span class="w-2.5 h-0.5 bg-[var(--ink)]"></span>
+  </span>
+</div>

@@ -1,0 +1,63 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'Manpreet Singh (MannuVilasara) — Full Stack & Platform Engineer from Punjab, India.',
+  noindex = false,
+  bodyClass = 'bg-[var(--bg-base)] text-[var(--ink)] antialiased',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href="https://mannu.tech/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+    <script is:inline>
+      if (!window.__abyssSwapBound) {
+        window.__abyssSwapBound = true;
+        document.addEventListener('astro:before-swap', (ev) => {
+          try {
+            const toUrl = ev.to ? new URL(ev.to, window.location.href) : null;
+            const skipGate =
+              toUrl?.searchParams.get('from') === 'abyss' ||
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (skipGate && ev.newDocument) {
+              const gate = ev.newDocument.getElementById('workshop-gate');
+              if (gate) gate.style.display = 'none';
+              ev.newDocument.documentElement.style.overflow = '';
+              ev.newDocument.body.style.overflow = '';
+            }
+          } catch {
+            // Ignore URL parse edge cases
+          }
+        });
+      }
+    </script>
+  </head>
+
+  <body class={bodyClass} transition:animate="none">
+    <div class="matte-grain" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

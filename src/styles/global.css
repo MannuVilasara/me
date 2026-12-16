@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "M PLUS Rounded 1c", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* =========================================================
+   LOCKED PALETTE: OPTION A — RISO EDITORIAL MATTE
+   ========================================================= */
+:root {
+  --bg-base: #F7F5F0;       /* Paper Cream */
+  --bg-warm: #F3C969;       /* Matte Marigold Ochre */
+  --bg-cool: #CEE57B;       /* Matte Matcha Lime */
+  --bg-card: #FCFBF8;       /* Soft Paper Card */
+  --ink: #1B1C20;           /* Deep Charcoal Ink */
+  --ink-muted: #4A4D57;     /* Softened Ink */
+  --frame-tint: #566A18;    /* Deep Olive Moss */
+  --accent-dot: #E04E39;    /* Vermilion Dot */
+  --accent-ink: #FCFBF8;    /* Text on accent */
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-base);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* Subtle matte paper grain overlay (zero-JS SVG noise, GPU friendly) */
+.matte-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle manga halftone corner accent */
+.halftone-dots {
+  background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
+  background-size: 10px 10px;
+}
+
+/* Bubble card tactile matte shadow */
+.bubble-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 5px 0 0 var(--ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bubble-card:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 8px 0 0 var(--ink);
+}
+
+/* Slanting section dividers (separated overlap vs clip-path so children aren't trapped in a stacking context) */
+.chapter-overlap {
+  margin-top: -44px;
+  padding-top: calc(44px + 3rem);
+}
+
+.slant-top-right {
+  clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%);
+}
+
+.slant-top-left {
+  clip-path: polygon(0 0, 100% 44px, 100% 100%, 0 100%);
+}
+
+@media (min-width: 768px) {
+  .chapter-overlap {
+    margin-top: -72px;
+    padding-top: calc(72px + 4rem);
+  }
+
+  .slant-top-right {
+    clip-path: polygon(0 72px, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .slant-top-left {
+    clip-path: polygon(0 0, 100% 72px, 100% 100%, 0 100%);
+  }
+}
+
+/* Komawari (Manga Panel) subtle diagonal slice */
+.manga-slant-a {
+  clip-path: polygon(0 0, 100% 12px, 100% 100%, 0 calc(100% - 12px));
+}
+
+.manga-slant-b {
+  clip-path: polygon(0 12px, 100% 0, 100% calc(100% - 12px), 0 100%);
+}
+
+/* GPU-composited helper */
+.gpu-layer {
+  will-change: transform, opacity;
+}

@@ -1,0 +1,257 @@
+---
+import GearWheel from './GearWheel.astro';
+import { profile } from '../data/portfolio';
+---
+
+<!-- Top Mechanical Transmission Bar (visible once page opens) -->
+<header
+  id="clockwork-header"
+  class="fixed top-0 inset-x-0 z-30 border-b-2 border-[var(--ink)] bg-[var(--bg-card)]/95 backdrop-blur-sm px-4 sm:px-6 h-14 flex items-center justify-between gpu-layer"
+>
+  <div class="flex items-center gap-3 min-w-0">
+    <a
+      href="#ch-01"
+      data-rail-jump="#ch-01"
+      class="inline-flex items-center gap-2 font-display text-sm sm:text-base font-extrabold tracking-tight truncate"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-dot)] shrink-0"></span>
+      <span>{profile.handle}</span>
+    </a>
+
+    <!-- Page Progress Readout -->
+    <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--ink)]/35 bg-[var(--bg-base)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[var(--ink-muted)]">
+      <span>PROGRESS</span>
+      <span id="tension-pct" class="text-[var(--ink)] tabular-nums">00%</span>
+    </span>
+  </div>
+
+  <!-- Thread-Linked Section Pull Links -->
+  <nav aria-label="Page sections" class="hidden md:flex items-center gap-1.5 font-mono text-[11px] font-bold">
+    <button type="button" data-rail-jump="#ch-01" class="rail-nav is-active rounded-full px-3 py-1 cursor-pointer">01. Start</button>
+    <button type="button" data-rail-jump="#ch-02" class="rail-nav rounded-full px-3 py-1 cursor-pointer">02. About</button>
+    <button type="button" data-rail-jump="#ch-03" class="rail-nav rounded-full px-3 py-1 cursor-pointer">03. Projects</button>
+    <button type="button" data-rail-jump="#ch-04" class="rail-nav rounded-full px-3 py-1 cursor-pointer">04. Contact</button>
+  </nav>
+
+  <!-- Right Controls + Live Scroll-Driven Meshed Gear Train -->
+  <div class="flex items-center gap-3">
+    <button
+      id="sfx-toggle-btn"
+      type="button"
+      aria-label="Turn sound effects on or off"
+      title="Click bulb to turn sound on"
+      class="inline-flex items-center gap-1.5 rounded-full border-2 border-[var(--ink)] bg-[var(--ink)] text-[var(--bg-card)] px-2.5 py-1 font-mono text-[10px] font-bold shadow-[0_2px_0_0_var(--ink)] cursor-pointer transition-colors"
+    >
+      <svg width="16" height="18" viewBox="0 0 24 28" class="shrink-0 overflow-visible" aria-hidden="true">
+        <g id="sfx-bulb-rays" style="opacity: 0;">
+          <line x1="12" y1="-2" x2="12" y2="2" stroke="#E04E39" stroke-width="2" stroke-linecap="round" />
+          <line x1="2" y1="6" x2="5" y2="8" stroke="#E04E39" stroke-width="2" stroke-linecap="round" />
+          <line x1="22" y1="6" x2="19" y2="8" stroke="#E04E39" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <path
+          id="sfx-bulb-glass"
+          d="M7 7 C4.5 10, 4.5 15.5, 8.5 18.5 L8.5 22 L15.5 22 L15.5 18.5 C19.5 15.5, 19.5 10, 17 7 C14.5 3.5, 9.5 3.5, 7 7 Z"
+          fill="#2B2D35"
+          stroke="#FCFBF8"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          id="sfx-bulb-filament"
+          d="M10 17 L10 12 Q12 9.5 14 12 L14 17"
+          fill="none"
+          stroke="#686C7A"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <rect x="9" y="22.5" width="6" height="3" rx="1" fill="#4A4D57" stroke="#1B1C20" stroke-width="1.2" />
+      </svg>
+      <span id="sfx-label">Bulb Off</span>
+    </button>
+
+    <div class="hidden sm:flex items-center -space-x-2" aria-hidden="true" title="Live scroll gear train">
+      <GearWheel id="rail-gear-a" teeth={16} size={34} variant="ink" />
+      <GearWheel id="rail-gear-b" teeth={12} size={28} variant="warm" className="translate-y-1.5" />
+      <GearWheel id="rail-gear-c" teeth={8} size={22} variant="cool" className="-translate-y-0.5" />
+    </div>
+  </div>
+</header>
+
+<!-- Right-Edge Continuous Pulley Shaft & Brass Counterweight (PC) -->
+<aside
+  id="counterweight-shaft"
+  class="hidden lg:block fixed top-14 bottom-4 right-3 w-14 z-30 pointer-events-none select-none"
+>
+  <!-- Ceiling & Floor Pulleys + Live Taut Tension Thread -->
+  <svg class="absolute inset-0 w-full h-full overflow-visible" aria-hidden="true">
+    <line
+      x1="28"
+      y1="16"
+      x2="28"
+      y2="100%"
+      stroke="#1B1C20"
+      stroke-opacity="0.22"
+      stroke-width="2"
+      stroke-dasharray="5 5"
+    />
+    <!-- Active weighted line from top pulley down to counterweight hook -->
+    <line
+      id="cw-cable-line"
+      x1="28"
+      y1="18"
+      x2="28"
+      y2="54"
+      stroke="#1B1C20"
+      stroke-width="2.5"
+      stroke-linecap="round"
+    />
+  </svg>
+
+  <!-- Top Pulley Wheel -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2">
+    <GearWheel id="shaft-top-pulley" teeth={10} size={30} variant="warm" />
+  </div>
+
+  <!-- Interactive Brass & Ink Pulley Cart Lift (drag up/down to scroll, click for live speech bubble) -->
+  <button
+    id="cw-weight"
+    type="button"
+    aria-expanded="false"
+    aria-controls="lift-speech-bubble"
+    title="Drag up/down to scroll • Click for live status & music"
+    class="pointer-events-auto touch-none cursor-grab active:cursor-grabbing absolute top-0 left-1/2 -ml-5 w-10 rounded-xl border-2 border-[var(--ink)] bg-[var(--bg-card)] shadow-[0_4px_0_0_var(--ink)] hover:border-[var(--accent-dot)] hover:shadow-[0_4px_0_0_var(--accent-dot)] p-1 text-center focus:outline-none transition-colors gpu-layer"
+  >
+    <div class="mx-auto w-2.5 h-1.5 -mt-2.5 mb-1 rounded-t-full border-2 border-b-0 border-[var(--ink)] bg-[var(--accent-dot)]"></div>
+    <span id="cw-chapter-badge" class="block font-mono text-[10px] font-extrabold text-[var(--ink)] leading-none">
+      01
+    </span>
+    <span class="mt-1 flex items-center justify-center gap-1 h-2 rounded-full bg-[var(--bg-warm)] border border-[var(--ink)]/50 px-1">
+      <span id="cw-live-dot" class="w-1.5 h-1.5 rounded-full bg-[var(--ink-muted)]"></span>
+    </span>
+  </button>
+</aside>
+
+<!-- Speech Bubble Tethered to Right-Side Pulley Cart Lift (PC) -->
+<div
+  id="lift-speech-bubble"
+  role="dialog"
+  aria-label="Live Discord profile and now playing"
+  class="hidden lg:block fixed top-0 right-[4.75rem] z-30 w-[308px] pointer-events-none opacity-0 gpu-layer"
+>
+  <div class="relative rounded-3xl border-2 border-[var(--ink)] bg-[var(--bg-card)] p-4 shadow-[5px_5px_0_var(--ink)]">
+    <!-- Dynamic Speech Tail pointing at live cart height -->
+    <div
+      id="lift-bubble-tail"
+      aria-hidden="true"
+      class="absolute -right-[9px] top-6 w-4 h-4 rotate-45 border-t-2 border-r-2 border-[var(--ink)] bg-[var(--bg-card)]"
+    ></div>
+
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--ink-muted)]">
+        PULLEY LIFT // LIVE
+      </span>
+      <button
+        id="lift-bubble-close"
+        type="button"
+        aria-label="Close live status bubble"
+        class="w-6 h-6 rounded-full border border-[var(--ink)]/30 bg-[var(--bg-base)] font-mono text-xs font-bold text-[var(--ink)] hover:bg-[var(--bg-warm)] cursor-pointer flex items-center justify-center"
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- Discord Profile Card -->
+    <div class="rounded-2xl border border-[var(--ink)]/20 bg-[var(--bg-base)] p-3 flex items-center gap-3">
+      <div class="relative shrink-0">
+        <img
+          id="lift-discord-avatar"
+          src=""
+          alt="Discord avatar"
+          width="40"
+          height="40"
+          class="hidden w-10 h-10 rounded-full border-2 border-[var(--ink)] object-cover"
+        />
+        <div
+          id="lift-discord-fallback"
+          class="w-10 h-10 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-warm)] flex items-center justify-center font-display text-sm font-extrabold text-[var(--ink)]"
+        >
+          M
+        </div>
+        <span
+          id="lift-discord-dot"
+          class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-[var(--ink)] bg-[var(--ink-muted)]"
+        ></span>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <p id="lift-discord-name" class="font-display text-sm font-extrabold truncate text-[var(--ink)]">
+            {profile.name}
+          </p>
+          <span id="lift-discord-status" class="font-mono text-[10px] font-bold text-[var(--ink-muted)] shrink-0">
+            Offline
+          </span>
+        </div>
+        <p id="lift-discord-handle" class="font-mono text-[10px] text-[var(--ink-muted)] truncate">
+          @{profile.handle}
+        </p>
+        <p id="lift-discord-activity" class="font-mono text-[10px] text-[var(--ink)] truncate mt-0.5">
+          No active app
+        </p>
+      </div>
+    </div>
+
+    <!-- Now Playing Card -->
+    <div class="rounded-2xl border border-[var(--ink)]/20 bg-[var(--bg-warm)]/40 p-3 mt-2.5">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span id="lift-music-badge" class="font-mono text-[10px] font-bold uppercase text-[var(--accent-dot)]">
+          NOW PLAYING
+        </span>
+        <div class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+          <span class="radio-bar w-1 h-1.5 rounded-full bg-[var(--ink)]"></span>
+          <span class="radio-bar w-1 h-3 rounded-full bg-[var(--accent-dot)]"></span>
+          <span class="radio-bar w-1 h-2 rounded-full bg-[var(--ink)]"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <img
+          id="lift-music-cover"
+          src=""
+          alt=""
+          width="38"
+          height="38"
+          class="hidden w-9 h-9 rounded-lg border border-[var(--ink)] object-cover shrink-0"
+        />
+        <div class="min-w-0 flex-1">
+          <a
+            id="lift-music-link"
+            class="block font-display text-sm font-extrabold truncate text-[var(--ink)] transition-colors"
+          >
+            <span id="lift-music-title">Nothing playing right now</span>
+          </a>
+          <p id="lift-music-artist" class="font-mono text-[10px] text-[var(--ink-muted)] truncate">
+            Spotify / Last.fm standby
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .rail-nav {
+    color: var(--ink-muted);
+    border: 1.5px solid transparent;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .rail-nav:hover {
+    color: var(--ink);
+    background-color: var(--bg-base);
+  }
+  .rail-nav.is-active {
+    background-color: var(--ink);
+    color: var(--bg-card);
+    border-color: var(--ink);
+  }
+</style>
