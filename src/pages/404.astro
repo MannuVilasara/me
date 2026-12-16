@@ -1,0 +1,365 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClockworkRail from '../components/ClockworkRail.astro';
+import GearWheel from '../components/GearWheel.astro';
+import PullTrigger from '../components/PullTrigger.astro';
+import { profile } from '../data/portfolio';
+---
+
+<BaseLayout
+  title={`404 — Off Schedule | ${profile.name}`}
+  noindex={true}
+  bodyClass="min-h-screen bg-[var(--bg-base)] text-[var(--ink)] overflow-hidden relative antialiased"
+>
+  <!-- =========================================================
+       HOMEPAGE HERO UNDERLAY (sits directly behind the 404 stage)
+       ========================================================= -->
+  <div
+    id="home-underlay"
+    class="fixed inset-0 z-0 overflow-hidden bg-[var(--bg-base)] pointer-events-none select-none gpu-layer"
+    aria-hidden="true"
+  >
+    <ClockworkRail />
+
+    <div class="pt-14">
+      <div id="u-main" class="relative bg-[var(--bg-base)]">
+        <svg
+          id="u-track-svg"
+          class="pointer-events-none absolute inset-0 w-full h-full z-10 overflow-visible"
+          aria-hidden="true"
+        >
+          <path id="u-track-halo" d="" fill="none" stroke="#FCFBF8" stroke-opacity="0.84" stroke-width="11" stroke-linecap="square" />
+          <path id="u-track-bg" d="" fill="none" stroke="#1B1C20" stroke-opacity="0.32" stroke-width="3.5" stroke-dasharray="4 5" />
+          <path id="u-track-fill" d="" fill="none" stroke="#1B1C20" stroke-width="3" />
+          <g id="u-ball" transform="translate(0 0)">
+            <rect x="-15" y="-15" width="30" height="30" rx="7" fill="#FCFBF8" stroke="#1B1C20" stroke-width="2" />
+            <circle cx="0" cy="0" r="10" fill="#F3C969" stroke="#1B1C20" stroke-width="2" stroke-dasharray="3.5 2.5" />
+            <line x1="-8" y1="0" x2="8" y2="0" stroke="#1B1C20" stroke-width="1.8" />
+            <line x1="0" y1="-8" x2="0" y2="8" stroke="#1B1C20" stroke-width="1.8" />
+            <circle cx="0" cy="0" r="3.5" fill="#E04E39" stroke="#1B1C20" stroke-width="1.5" />
+          </g>
+        </svg>
+
+        <section class="relative min-h-[88vh] px-4 sm:px-8 lg:pr-24 pt-16 pb-28 flex flex-col justify-center overflow-hidden">
+          <div class="hidden md:flex items-center -space-x-5 absolute top-14 right-24 z-0 opacity-35">
+            <GearWheel id="u-gear-a" teeth={18} size={112} variant="warm" />
+            <GearWheel id="u-gear-b" teeth={12} size={76} variant="cool" className="translate-y-12" />
+          </div>
+
+          <div class="mx-auto max-w-5xl w-full pl-11 sm:pl-14 md:pl-16 relative z-20">
+            <span
+              id="u-node"
+              class="absolute left-2.5 md:left-4 top-1.5 -translate-x-1/2 w-5 h-5 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-card)] shadow-[0_0_0_4px_#E04E39] scale-[1.3]"
+            ></span>
+
+            <div class="space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
+                <span class="font-bold text-[var(--ink)]">
+                  01 // INTRO <span class="text-[var(--accent-dot)]">●</span>
+                </span>
+                <span class="md:hidden rounded-full border border-[var(--ink)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[10px] text-[var(--ink)]">
+                  Best on PC
+                </span>
+              </div>
+
+              <h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.04]">
+                {profile.name}<span class="text-[var(--accent-dot)]">.</span>
+              </h2>
+
+              <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-[var(--ink)] text-[var(--bg-card)] px-5 py-2 font-mono text-xs sm:text-sm">
+                <span>WEB APPS</span>
+                <span class="text-[var(--accent-dot)]">•</span>
+                <span>SOFTWARE ENGINEERING</span>
+                <span class="text-[var(--accent-dot)]">•</span>
+                <span>SYSTEM TOOLS</span>
+              </div>
+
+              <p class="font-mono text-lg sm:text-2xl leading-snug max-w-3xl">
+                {
+                  profile.stackDots.map((item) => (
+                    <>
+                      <span>{item}</span>
+                      <span class="text-[var(--accent-dot)] font-bold">.</span>
+                    </>
+                  ))
+                }
+              </p>
+
+              <p class="text-sm sm:text-base text-[var(--ink-muted)] max-w-xl leading-relaxed">
+                {profile.location} • {profile.timezone}. I love crafting fast, reliable software — from clean interfaces people use every day to the behind-the-scenes tools that power them.
+              </p>
+
+              <div class="flex flex-wrap items-start gap-6 pt-2">
+                <PullTrigger label="Jump to About & Skills ↓" targetSelector="#ch-02" accent="warm" cordLength={22} />
+                <PullTrigger label="Jump to Projects ↓" targetSelector="#ch-03" accent="card" cordLength={30} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 02 Slanted Marigold Seam (matches tall viewports below Hero) -->
+        <section class="relative chapter-overlap min-h-[24vh] overflow-hidden">
+          <div class="absolute inset-0 z-0 slant-top-right bg-[var(--bg-warm)]"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOREGROUND 404 SPLIT-FLAP STAGE (lifts away to reveal home)
+       ========================================================= -->
+  <div
+    id="splitflap-stage"
+    class="fixed inset-0 z-20 flex flex-col justify-between bg-[var(--bg-base)] border-b-[4px] border-[var(--ink)] shadow-[0_14px_0_0_var(--bg-cool)] overflow-hidden gpu-layer"
+  >
+    <!-- Slanted Matcha Workshop Floor inside 404 Stage -->
+    <div
+      class="pointer-events-none absolute inset-x-[-8vw] bottom-[-22vh] h-[46vh] bg-[var(--bg-cool)] border-t-[3px] border-[var(--ink)] z-0"
+      style="transform: skewY(-3deg);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Minimal Top Header inside 404 Stage -->
+    <header class="relative z-20 mx-auto w-full max-w-5xl px-5 sm:px-8 pt-6 flex items-center justify-between gap-3">
+      <a
+        href="/?from=abyss"
+        data-astro-prefetch="load"
+        class="inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-card)] px-3.5 py-1.5 font-display text-sm font-extrabold shadow-[3px_3px_0_var(--ink)] hover:-translate-y-0.5 transition-transform"
+      >
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-dot)]"></span>
+        <span>{profile.handle}</span>
+      </a>
+
+      <span class="inline-flex items-center gap-2 rounded-full border-2 border-[var(--ink)] bg-[var(--ink)] text-[var(--bg-card)] px-3 py-1 font-mono text-[11px] font-bold">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-dot)] animate-pulse"></span>
+        <span>404 //</span>
+        <span id="lost-route-label" class="max-w-[160px] truncate opacity-80">/404</span>
+      </span>
+    </header>
+
+    <!-- Split-Flap Station Board -->
+    <main class="relative z-20 mx-auto w-full max-w-3xl px-4 sm:px-8 my-auto py-8">
+      <div class="bubble-card rounded-3xl p-6 sm:p-10 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--ink)] bg-[var(--bg-base)] px-3 py-1 font-mono text-[11px] font-bold">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-dot)]"></span>
+            STATION BOARD // NO ROUTE
+          </span>
+          <span class="font-mono text-[11px] text-[var(--ink-muted)]">
+            Click any tile, or flip switch to enter home
+          </span>
+        </div>
+
+        <!-- 4 Mechanical Split-Flap Tiles -->
+        <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-xl mx-auto">
+          {['—', '4', '0', '4'].map((char, idx) => (
+            <button
+              type="button"
+              data-flap-tile={idx}
+              aria-label={`Split flap tile ${idx + 1}: ${char}`}
+              class="flap-tile group relative aspect-[3/4] rounded-2xl border-2 border-[var(--ink)] bg-[var(--ink)] text-[var(--bg-card)] shadow-[0_6px_0_0_var(--bg-warm)] flex items-center justify-center overflow-hidden cursor-pointer hover:-translate-y-0.5 transition-transform focus:outline-none gpu-layer"
+            >
+              <span class="flap-char font-display text-5xl sm:text-7xl font-extrabold tracking-tight select-none">
+                {char}
+              </span>
+              <span class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2.5px] bg-[var(--bg-card)]/25"></span>
+              <span class="pointer-events-none absolute left-1.5 top-1/2 -translate-y-1/2 w-1.5 h-3 rounded-sm bg-[var(--bg-warm)]"></span>
+              <span class="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 w-1.5 h-3 rounded-sm bg-[var(--bg-warm)]"></span>
+            </button>
+          ))}
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-5 pt-3 border-t border-[var(--ink)]/15">
+          <div class="text-center sm:text-left">
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold">Page off the schedule.</h1>
+            <p class="font-mono text-xs text-[var(--ink-muted)] mt-1">
+              Flip the lever to reset tiles to HOME and lift the board.
+            </p>
+          </div>
+
+          <button
+            id="s1-lever-btn"
+            type="button"
+            class="inline-flex items-center gap-3 rounded-full border-2 border-[var(--ink)] bg-[var(--bg-warm)] px-5 py-2.5 font-display text-sm font-extrabold shadow-[4px_4px_0_var(--ink)] hover:-translate-y-0.5 active:translate-y-0.5 transition-transform cursor-pointer shrink-0"
+          >
+            <span id="s1-lever-dot" class="inline-block w-3 h-3 rounded-full bg-[var(--accent-dot)] border border-[var(--ink)]"></span>
+            <span>Flip to HOME →</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Colophon inside 404 Stage -->
+    <footer class="relative z-20 mx-auto w-full max-w-5xl px-5 sm:px-8 pb-5 flex items-center justify-between font-mono text-[11px] text-[var(--ink)]/75">
+      <span>{profile.name} • 404</span>
+      <a href="/?from=abyss" class="underline hover:text-[var(--ink)]">Direct Link →</a>
+    </footer>
+  </div>
+
+  <script>
+    import { navigate } from 'astro:transitions/client';
+    import gsap from 'gsap';
+    import {
+      isAudioLive,
+      playBumperPing,
+      playLatchRelease,
+      playLeverClunk,
+      playTick,
+      unlockAudio,
+    } from '../lib/sfx';
+
+    document.addEventListener('astro:page-load', () => {
+      const stage = document.getElementById('splitflap-stage');
+      if (!stage || stage.dataset.bound === '1') return;
+      stage.dataset.bound = '1';
+
+      void fetch('/?from=abyss').catch(() => {});
+
+      const syncUnderlayTrack = () => {
+        const uMain = document.getElementById('u-main');
+        const uNode = document.getElementById('u-node');
+        const uHalo = document.getElementById('u-track-halo');
+        const uBg = document.getElementById('u-track-bg');
+        const uFill = document.getElementById('u-track-fill');
+        const uBall = document.getElementById('u-ball');
+        if (!uMain || !uNode || !uHalo || !uBg || !uFill || !uBall) return;
+        const mr = uMain.getBoundingClientRect();
+        const nr = uNode.getBoundingClientRect();
+        const x = nr.left - mr.left + nr.width / 2;
+        const y = nr.top - mr.top + nr.height / 2;
+        const fullD = `M ${x} 0 L ${x} ${uMain.scrollHeight}`;
+        uHalo.setAttribute('d', fullD);
+        uBg.setAttribute('d', fullD);
+        uFill.setAttribute('d', `M ${x} 0 L ${x} ${y}`);
+        uBall.setAttribute('transform', `translate(${x} ${y})`);
+      };
+      syncUnderlayTrack();
+
+      const syncUnderlayBulb = () => {
+        const live = isAudioLive();
+        const btn = document.getElementById('sfx-toggle-btn');
+        const lbl = document.getElementById('sfx-label');
+        const glass = document.getElementById('sfx-bulb-glass');
+        const fil = document.getElementById('sfx-bulb-filament');
+        const rays = document.getElementById('sfx-bulb-rays');
+        if (!btn) return;
+        if (lbl) lbl.textContent = live ? 'Sound On' : 'Light Off';
+        btn.classList.toggle('bg-[var(--bg-card)]', live);
+        btn.classList.toggle('text-[var(--ink)]', live);
+        btn.classList.toggle('bg-[var(--ink)]', !live);
+        btn.classList.toggle('text-[var(--bg-card)]', !live);
+        if (glass) {
+          glass.setAttribute('fill', live ? '#F3C969' : '#2B2D35');
+          glass.setAttribute('stroke', live ? '#1B1C20' : '#FCFBF8');
+        }
+        if (fil) fil.setAttribute('stroke', live ? '#E04E39' : '#686C7A');
+        if (rays) rays.style.opacity = live ? '1' : '0';
+      };
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const routeLabel = document.getElementById('lost-route-label');
+      if (routeLabel) routeLabel.textContent = window.location.pathname;
+
+      const underlay = document.getElementById('home-underlay');
+      const gearA = document.getElementById('u-gear-a');
+      const gearB = document.getElementById('u-gear-b');
+      const leverBtn = document.getElementById('s1-lever-btn') as HTMLButtonElement | null;
+      const leverDot = document.getElementById('s1-lever-dot');
+      const flapBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-flap-tile]'));
+
+      const glyphs = ['4', '0', '4', '?', '!', 'H', 'O', 'M', 'E', '—', '*'];
+      let leaving = false;
+
+      const flipTileTo = (btn: HTMLButtonElement, targetChar: string, delay = 0) => {
+        const span = btn.querySelector('.flap-char');
+        if (!span) return;
+        if (reduced) {
+          span.textContent = targetChar;
+          return;
+        }
+        gsap
+          .timeline({ delay })
+          .to(btn, { scaleY: 0.12, duration: 0.1, ease: 'power2.in' })
+          .call(() => {
+            span.textContent = targetChar;
+            playTick();
+          })
+          .to(btn, { scaleY: 1, duration: 0.2, ease: 'back.out(1.6)' });
+      };
+
+      flapBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (leaving) return;
+          unlockAudio();
+          const span = btn.querySelector('.flap-char');
+          const cur = span?.textContent || '';
+          const next = glyphs[(glyphs.indexOf(cur) + 1) % glyphs.length];
+          flipTileTo(btn, next);
+        });
+      });
+
+      leverBtn?.addEventListener('click', () => {
+        if (leaving) return;
+        leaving = true;
+        leverBtn.disabled = true;
+
+        unlockAudio();
+        playLeverClunk();
+        syncUnderlayBulb();
+        syncUnderlayTrack();
+
+        if (leverDot) {
+          leverDot.classList.remove('bg-[var(--accent-dot)]');
+          leverDot.classList.add('bg-[var(--bg-cool)]');
+        }
+
+        if (reduced) {
+          void navigate('/?from=abyss', { history: 'replace' });
+          return;
+        }
+
+        if (underlay) {
+          gsap.set(underlay, { scale: 0.96, opacity: 0.72 });
+        }
+
+        const targetWord = ['H', 'O', 'M', 'E'];
+        flapBtns.forEach((btn, i) => flipTileTo(btn, targetWord[i], i * 0.075));
+
+        const exitTl = gsap.timeline({
+          delay: 0.44,
+          onComplete: () => {
+            void navigate('/?from=abyss', { history: 'replace' });
+          },
+        });
+
+        exitTl
+          .call(() => {
+            playBumperPing(2, true);
+            playLatchRelease();
+          })
+          .to(
+            stage,
+            {
+              yPercent: -115,
+              duration: 0.74,
+              ease: 'power3.inOut',
+            },
+            0.08,
+          )
+          .to(
+            underlay,
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'power2.out',
+            },
+            0.12,
+          );
+
+        if (gearA) exitTl.to(gearA, { rotation: 72, duration: 0.75, ease: 'power2.out' }, 0.14);
+        if (gearB) exitTl.to(gearB, { rotation: -108, duration: 0.75, ease: 'power2.out' }, 0.14);
+      });
+    });
+  </script>
+</BaseLayout>
